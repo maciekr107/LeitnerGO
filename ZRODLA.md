@@ -6,9 +6,9 @@
 | Tłumaczenia i definicje | [WikDict en-pl i pl-en](https://www.wikdict.com/), z Wikisłownika, wydanie z listopada 2026 | CC BY-SA |
 | Wymowa IPA | [ipa-dict](https://github.com/open-dict-data/ipa-dict) | MIT |
 | Formy podstawowe | [lemmatization-lists](https://github.com/michmech/lemmatization-lists) | ODbL |
-| Krój pisma Familjen Grotesk | [Fontsource](https://fontsource.org/fonts/familjen-grotesk) | OFL (`app/fonts/LICENSE`) |
+| Krój pisma Gabarito | [Google Fonts](https://fonts.google.com/specimen/Gabarito), pakiet `@expo-google-fonts/gabarito` | OFL |
 
-Zmiany: połączenie odmian w jedno hasło, usunięcie nazw własnych i wulgaryzmów, wybór tłumaczeń, ręczne poprawki z `tools/curated.txt`.
+Zmiany: połączenie odmian w jedno hasło, usunięcie nazw własnych, skrótów i wulgaryzmów, wybór tłumaczeń potwierdzonych w obie strony, ręczne poprawki z `tools/curated.txt`.
 
 ## Odtworzenie bazy
 
@@ -16,5 +16,7 @@ Pobierz do jednego folderu `en-pl.sqlite3` i `pl-en.sqlite3` (https://download.w
 
 ```powershell
 pip install -r tools/requirements.txt
-python tools/build_words.py <folder-z-danymi> --review przeglad.txt
+python tools/build_words.py <folder-z-danymi> --review watpliwe.txt
 ```
+
+`watpliwe.txt` zawiera słowa, których tłumaczenia słownik polsko-angielski nie potwierdza. Od nich zaczynaj przegląd.

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AboveTabs } from '@/components/above-tabs';
 import { BoxStage } from '@/components/box-stage';
 import { Rules } from '@/components/rules';
 import { Button, Icon, IconButton, Txt } from '@/components/ui';
@@ -84,26 +85,28 @@ export default function Home() {
     );
   }
   return (
-    <SafeAreaView edges={['top']} style={styles.phone}>
-      <View style={styles.header}>
-        <View style={styles.headerText}>
-          <Txt kind="title" role="heading" style={width < 380 && styles.titleNarrow}>
-            {title}
-          </Txt>
-          <Txt soft>{text}</Txt>
-          {warning}
-        </View>
-        {run > 1 && (
-          <View style={styles.streak} accessible aria-label={`${daysN(run)} nauki z rzędu`}>
-            <Icon name="flame" size={22} color={t.accent} />
-            <Txt kind="strong">{num(run)}</Txt>
+    <AboveTabs>
+      <SafeAreaView edges={['top']} style={styles.phone}>
+        <View style={styles.header}>
+          <View style={styles.headerText}>
+            <Txt kind="title" role="heading" style={width < 380 && styles.titleNarrow}>
+              {title}
+            </Txt>
+            <Txt soft>{text}</Txt>
+            {warning}
           </View>
-        )}
-        <IconButton icon="help" label="Jak działa pudełko" onPress={() => router.push('/zasady')} color={t.soft} />
-      </View>
-      {box}
-      <View style={styles.footer}>{start}</View>
-    </SafeAreaView>
+          {run > 1 && (
+            <View style={styles.streak} accessible aria-label={`${daysN(run)} nauki z rzędu`}>
+              <Icon name="flame" size={22} color={t.accent} />
+              <Txt kind="strong">{num(run)}</Txt>
+            </View>
+          )}
+          <IconButton icon="help" label="Jak działa pudełko" onPress={() => router.push('/zasady')} color={t.soft} />
+        </View>
+        {box}
+        <View style={styles.footer}>{start}</View>
+      </SafeAreaView>
+    </AboveTabs>
   );
 }
 

@@ -1,19 +1,21 @@
 # LeitnerGO
 
-Fiszki angielsko-polskie metodą Leitnera: 10 000 najczęstszych angielskich słów w 20 pakietach po 500, od najpopularniejszych.
+Aplikacja na Androida i iOS (React Native, Expo SDK 58) do nauki angielskich słów metodą Leitnera: 10 000 najczęstszych słów w 20 pakietach po 500 i narysowane pudełko z pięcioma przegródkami.
 
 ## Uruchomienie
 
-Kliknij dwukrotnie `Uruchom LeitnerGO.cmd` (potrzebny Node.js 20+), albo:
+Potrzebny jest Node.js 20 lub nowszy.
 
 ```powershell
+npm ci
 npm start
 ```
 
-i otwórz http://localhost:5180. Do słuchania słów użyj Edge albo Chrome, bo mają angielskie głosy.
+- **Telefon:** zainstaluj Expo Go (ze sklepu, w wersji z obsługą SDK 58) i zeskanuj kod QR z terminala. Telefon i komputer muszą być w tej samej sieci.
+- **Komputer:** naciśnij `w` albo kliknij dwukrotnie `Uruchom LeitnerGO.cmd`. Do słuchania słów użyj Edge albo Chrome, bo mają angielskie głosy.
 
-Postęp zapisuje się w przeglądarce, w której się uczysz. Kopię pobierzesz w Ustawieniach.
+Postęp zapisuje się na urządzeniu, w lokalnej bazie. Kopię zrobisz i wczytasz w Ustawieniach.
 
 ## Licencje
 
-Baza słów (`app/data/words.json`): CC BY-SA 4.0. Źródła: [ZRODLA.md](ZRODLA.md).
+Baza słów (`src/data/words.json`): CC BY-SA 4.0, źródła w [ZRODLA.md](ZRODLA.md). Konfiguracja projektu pochodzi z [expo-local-first-starter](https://github.com/maciekr107/expo-local-first-starter) (MIT).

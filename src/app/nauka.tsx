@@ -52,7 +52,6 @@ function Session({ first }: { first: Item[] }) {
   const { mode, autoplay } = state.settings;
 
   const byEn = useMemo(() => new Map(words.map((w) => [w.en, w])), [words]);
-  const index = useMemo(() => indexByEnglish(words), [words]);
 
   const [queue, setQueue] = useState(first);
   const [text, setText] = useState('');
@@ -106,7 +105,7 @@ function Session({ first }: { first: Item[] }) {
     const typed = text.trim();
     if (!typed) return setNote(fresh ? 'Wpisz słowo albo wybierz „Nie znam”.' : 'Wpisz słowo albo wybierz „Nie wiem”.');
     const good = mode === 'en-pl' ? checkPolish(typed, word!) : checkEnglish(typed, word!);
-    const hint = good ? null : nudge(typed, word!, index, mode);
+    const hint = good ? null : nudge(typed, word!, indexByEnglish(words), mode);
     if (hint) return setNote(nudgeText(hint, word!));
     finish(good, typed);
   }

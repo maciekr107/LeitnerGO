@@ -145,6 +145,14 @@ export function dealNew(words: readonly HasEn[], state: State, today: number): S
   return { ...state, cards, dealt: { day: today, count: dealt.count + fresh.length } };
 }
 
+/** Po zmianie bazy słowo mogło z niej wypaść; jego fiszka nie może wiecznie czekać w pudełku. */
+export function dropUnknown(words: readonly HasEn[], state: State): State {
+  const known = new Set(words.map((w) => w.en));
+  const kept = Object.entries(state.cards).filter(([en]) => known.has(en));
+  if (kept.length === Object.keys(state.cards).length) return state;
+  return { ...state, cards: Object.fromEntries(kept) };
+}
+
 /** Fiszki na dziś: powtórki od najbardziej zaległych, a nowe równo między nimi. */
 export function todayQueue<W extends HasEn>(words: readonly W[], state: State, today: number): W[] {
   const due = words.filter((w) => isDue(state.cards[w.en], today));

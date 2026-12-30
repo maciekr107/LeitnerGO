@@ -5,7 +5,7 @@ import {
 import { AppState } from 'react-native';
 
 import {
-  answer as answerCard, dayNumber, dealNew, type Settings, type State, unlockedPack,
+  answer as answerCard, dayNumber, dealNew, dropUnknown, type Settings, type State, unlockedPack,
 } from '@/lib/leitner';
 import { withEdits, type Word, WORDS } from '@/lib/words';
 import { loadState, openDb, saveChanges } from '@/store/db';
@@ -66,7 +66,7 @@ export function AppProvider({ children, onReady, failure }: Props) {
         if (!active) return;
         latest.current = loaded;
         setState(loaded);
-        commit((s) => dealNew(WORDS, s, dayNumber()));
+        commit((s) => dealNew(WORDS, dropUnknown(WORDS, s), dayNumber()));
       } catch (e) {
         if (active) setError(e instanceof Error ? e.message : String(e));
       } finally {
@@ -113,7 +113,7 @@ export function AppProvider({ children, onReady, failure }: Props) {
           else delete edits[en];
           return { ...s, edits };
         }),
-      restore: (next: State) => commit(() => dealNew(WORDS, next, dayNumber())),
+      restore: (next: State) => commit(() => dealNew(WORDS, dropUnknown(WORDS, next), dayNumber())),
     }),
     [commit],
   );

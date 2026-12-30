@@ -88,6 +88,13 @@ test('nowe słowa pochodzą tylko z otwartych pakietów', () => {
   assert.equal(Object.keys(L.dealNew(many(1500), { ...s, unlocked: 2 }, 1).cards).length, 1000);
 });
 
+test('fiszka słowa, którego nie ma już w bazie, znika z pudełka', () => {
+  const s = { ...L.emptyState(), cards: { w0: card(2), usunięte: card(1) } };
+  assert.deepEqual(Object.keys(L.dropUnknown(many(2), s).cards), ['w0']);
+  const same = { ...s, cards: { w0: card(2) } };
+  assert.equal(L.dropUnknown(many(2), same), same);
+});
+
 test('kolejka: zaległe najpierw, nowe równo między nimi, bez fiszek na później', () => {
   const words = many(9);
   const cards: L.State['cards'] = {

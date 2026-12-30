@@ -83,10 +83,15 @@ export type Nudge =
 
 const sound = (ipa = '') => ipa.replace(/[ˈˌ.\s]/g, '');
 
-/** Szuka słów po zapisie; budowane raz, bo baza ma 10 000 haseł. */
-export function indexByEnglish<E extends Entry>(words: readonly E[]): Map<string, E> {
-  const map = new Map<string, E>();
-  for (const w of words) for (const s of spellings(w.en)) if (!map.has(s)) map.set(s, w);
+const indexes = new WeakMap<readonly Entry[], Map<string, Entry>>();
+/** Słownik po zapisie. Powstaje przy pierwszej pomyłce i zostaje, bo baza ma 10 000 haseł. */
+export function indexByEnglish(words: readonly Entry[]): Map<string, Entry> {
+  let map = indexes.get(words);
+  if (!map) {
+    map = new Map();
+    for (const w of words) for (const s of spellings(w.en)) if (!map.has(s)) map.set(s, w);
+    indexes.set(words, map);
+  }
   return map;
 }
 
