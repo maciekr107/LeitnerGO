@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": { "supportsTablet": true },
     "android": {
+      "package": "com.maciekr107.leitnergo",
       "adaptiveIcon": {
         "backgroundColor": "#CFE5F3",
         "foregroundImage": "./assets/images/android-icon-foreground.png"

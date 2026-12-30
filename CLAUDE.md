@@ -12,6 +12,7 @@ Expo SDK 58, React Native, TypeScript. Zasady Expo dla agentów: `AGENTS.md`. Me
   2. w konsoli `wszystko()` (około 10 minut) albo tylko wybrane: `wszystko(0, lista().filter((x) => x[0].startsWith('paczka')))`,
   3. `python tools/pudelko/grafiki.py <folder>`, potem `python tools/pudelko/ikony.py` (Pillow, numpy).
 - Kolory przegródek i geometria są w dwóch miejscach: `PAINT` w `theme.ts` i `render.js`; stałe z `box.ts` powtarza `ikony.py`.
+- APK bez komputera: `tools/apk.ps1` (wynik `dist/LeitnerGO.apk`, podpis testowy). Katalog `android/` jest generowany, nie poprawiaj go ręcznie.
 - Nowe pakiety: `npx expo install <pakiet>`. Muszą działać w Expo Go.
 
 ## Sprawdzanie zmian
