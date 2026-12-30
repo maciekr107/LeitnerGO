@@ -207,7 +207,7 @@ test('wybór czasu dopasowuje porcję od razu, także w dół', () => {
   assert.equal(Object.keys(s.cards).length, 15);
 });
 
-for (const minutes of [5, 10, 30]) {
+for (const minutes of [5, 10, 17, 30]) {
   test(`nauka mieści się w wybranych ${minutes} minutach, a porcja nie rośnie w ciągu dnia`, () => {
     let seed = 11;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

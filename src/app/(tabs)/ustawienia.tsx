@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 
-import { Choice, Group, Option } from '@/components/form';
+import { Choice, Group, NumberChoice, Option } from '@/components/form';
 import { useNotice } from '@/components/notice';
 import { TabPage } from '@/components/page';
 import { PlanFields } from '@/components/plan-fields';
@@ -84,7 +84,15 @@ export default function SettingsScreen() {
             ? 'Najwyżej tyle nowych fiszek wpada codziennie do przegródki 1, o ile zmieszczą się w wybranym czasie. Zero oznacza same powtórki.'
             : 'Tyle nowych fiszek wpada codziennie do przegródki 1. Zero oznacza same powtórki.'
         }>
-        <Choice options={[0, 5, 10, 15, 20, 30, 50, 100]} value={s.newPerDay} label={String} onChange={(newPerDay) => changeSettings({ newPerDay })} />
+        <NumberChoice
+          options={[0, 5, 10, 15, 20, 30, 50, 100]}
+          value={s.newPerDay}
+          min={0}
+          max={500}
+          name="Nowe słowa dziennie"
+          label={String}
+          onChange={(newPerDay) => changeSettings({ newPerDay })}
+        />
       </Group>
 
       <Group title="Kiedy pakiet jest zaliczony" help="Tyle słów z pakietu musi dojść do przegródki 5, żeby otworzył się następny.">
@@ -111,7 +119,7 @@ export default function SettingsScreen() {
         </View>
       </Group>
 
-      <Group title="Kopia postępu" help={user ? 'Dodatkowa kopia w pliku, poza kontem.' : 'Bez konta postęp jest tylko na tym urządzeniu. Kopia przyda się przy zmianie telefonu.'}>
+      <Group title="Kopia postępu" help={user ? 'Dodatkowa kopia w pliku, poza kontem.' : 'Postęp zapisuje się sam na tym urządzeniu. Kopia w pliku przyda się przy zmianie telefonu.'}>
         {pending ? (
           <View style={[styles.confirm, { backgroundColor: t.sheet }]}>
             <Txt>

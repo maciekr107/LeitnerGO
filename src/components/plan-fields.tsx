@@ -1,7 +1,7 @@
 import { CAN_REMIND } from '@/lib/notify';
 import { reminderHours } from '@/lib/reminders';
 
-import { Choice, Group } from './form';
+import { Choice, Group, NumberChoice } from './form';
 import { Txt } from './ui';
 
 const MINUTES = [5, 10, 15, 20, 30] as const;
@@ -21,7 +21,15 @@ export function PlanFields({ minutes, reminders, onMinutes, onReminders }: Props
       <Group
         title="Ile minut dziennie na naukę?"
         help="Aplikacja dobierze do tego liczbę nowych słów. Gdy uzbiera się dużo powtórek, nowych będzie mniej, żeby wszystko zmieściło się w czasie.">
-        <Choice<number> options={MINUTES} value={minutes} label={(n) => `${n} min`} onChange={onMinutes} />
+        <NumberChoice
+          options={MINUTES}
+          value={minutes}
+          min={1}
+          max={240}
+          name="Minuty dziennie"
+          label={(n) => `${n} min`}
+          onChange={onMinutes}
+        />
       </Group>
       <Group title="Ile razy dziennie przypominać?">
         {CAN_REMIND ? (

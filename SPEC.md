@@ -8,8 +8,8 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych, na
 
 - React Native, jeden kod na Androida i iOS. Przeglądarka służy do podglądu.
 - 10 000 słów w 20 pakietach po 500, według częstości. Zalecana kolejność: następny pakiet otwiera się po zaliczeniu poprzedniego. Kto zna słowa, przeskakuje dalej testem.
-- Przy pierwszym uruchomieniu pytanie, ile minut dziennie na naukę i ile razy przypominać. Porcja dopasowuje się do tego czasu.
-- Nieobowiązkowe logowanie (kod z maila albo Google), żeby postęp nie przepadł i wrócił na innym telefonie.
+- Przy pierwszym uruchomieniu pytanie, ile minut dziennie na naukę (gotowa albo własna liczba) i ile razy przypominać. Porcja dopasowuje się do tego czasu.
+- Postęp zapisuje się na urządzeniu, a kopia w pliku przenosi go na inny telefon. Logowanie (kod z maila albo Google) jest gotowe w kodzie, ale wyłączone.
 - Pudełko z pięcioma przegródkami widać tak, jakby stało na stole: ile fiszek jest w której i ile z nich na dziś.
 - Odpowiedź się wpisuje. Każde słowo można odsłuchać, także wolniej, i zobaczyć jego zapis fonetyczny.
 - Statystyki nauki. Aplikacja ma być naprawdę ładna.
@@ -33,7 +33,7 @@ Pełne uzasadnienia: [docs/DECYZJE.md](docs/DECYZJE.md). Najważniejsze:
 
 - Fiszka nie przeskakuje przegródek; przeskoczyć można tylko cały pakiet, testem 5 na 5, z jedną próbą na godzinę.
 - Uczeń wybiera czas, a aplikacja dobiera do niego nowe słowa; powtórki mają pierwszeństwo.
-- Konto jest nieobowiązkowe. Postęp leży na urządzeniu, konto jest jego kopią i łącznikiem między telefonami.
+- Postęp leży na urządzeniu. Konta są na razie wyłączone; po włączeniu będą nieobowiązkową kopią i łącznikiem między telefonami.
 - Synonim, brytyjska pisownia i brak polskich znaków nie są pomyłką.
 - SQLite bez ORM-a, wymowa z głosów systemu.
 
@@ -61,5 +61,5 @@ Bez konta dane są tylko na urządzeniu. Z kontem na serwer trafia adres e-mail 
 
 - Sprawdzenie na prawdziwym telefonie: klawiatura, pasek kart, dźwięk, płynność lotu fiszki.
 - Przypomnienia na prawdziwym telefonie: zgoda, godziny, cisza po skończonej nauce.
-- Włączenie poczty i Google w panelu Supabase: [docs/KONTA.md](docs/KONTA.md).
+- Jeśli konta mają wrócić: poczta i Google w panelu Supabase, [docs/KONTA.md](docs/KONTA.md).
 - Publikacja w sklepach: identyfikatory aplikacji, EAS Build, polityka prywatności, `/security-review`, usuwanie konta z aplikacji (wymagają go App Store i Google Play), na iOS także logowanie przez Apple obok Google, CAPTCHA przy wysyłaniu kodów, własna domena dla maili zamiast Gmaila.

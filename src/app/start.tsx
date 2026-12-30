@@ -1,6 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Group, Option } from '@/components/form';
@@ -35,30 +35,32 @@ export default function Start() {
   if (!busy && !isNewcomer(state)) return <Redirect href="/" />;
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Txt kind="title" role="heading">
-          Zanim zaczniesz
-        </Txt>
-        <PlanFields minutes={minutes} reminders={reminders} onMinutes={setMinutes} onReminders={setReminders} />
-        <Group title="Od czego zaczynasz?">
-          <Option
-            label="Od najczęstszych słów"
-            help="Polecane. Pakiety otwierają się po kolei."
-            on={!ahead}
-            onPress={() => setAhead(false)}
-          />
-          <Option
-            label="Od dalszego pakietu"
-            help="Gdy znasz już trochę słów. Wybierzesz pakiet i odpowiesz na 5 pytań."
-            on={ahead}
-            onPress={() => setAhead(true)}
-          />
-        </Group>
-        <View style={styles.actions}>
-          <Button label="Zaczynam" onPress={begin} disabled={busy} style={styles.grow} />
-          {supabase && <Button kind="plain" label="Mam już konto" onPress={() => router.push('/konto')} style={styles.grow} />}
-        </View>
-      </ScrollView>
+      <KeyboardAvoidingView behavior="padding" style={styles.screen}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <Txt kind="title" role="heading">
+            Zanim zaczniesz
+          </Txt>
+          <PlanFields minutes={minutes} reminders={reminders} onMinutes={setMinutes} onReminders={setReminders} />
+          <Group title="Od czego zaczynasz?">
+            <Option
+              label="Od najczęstszych słów"
+              help="Polecane. Pakiety otwierają się po kolei."
+              on={!ahead}
+              onPress={() => setAhead(false)}
+            />
+            <Option
+              label="Od dalszego pakietu"
+              help="Gdy znasz już trochę słów. Wybierzesz pakiet i odpowiesz na 5 pytań."
+              on={ahead}
+              onPress={() => setAhead(true)}
+            />
+          </Group>
+          <View style={styles.actions}>
+            <Button label="Zaczynam" onPress={begin} disabled={busy} style={styles.grow} />
+            {supabase && <Button kind="plain" label="Mam już konto" onPress={() => router.push('/konto')} style={styles.grow} />}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

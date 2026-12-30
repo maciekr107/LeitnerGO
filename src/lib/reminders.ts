@@ -30,7 +30,7 @@ export function planReminders(state: State, today: number, now: Date): Reminder[
       if (at <= now) return;
       const body = i
         ? 'Dzisiejsze fiszki jeszcze czekają.'
-        : `Dzisiejsze fiszki czekają.${minutes ? ` To około ${minutes} minut.` : ''}`;
+        : `Dzisiejsze fiszki czekają.${minutes ? ` To około ${minutes} ${minutes === 1 ? 'minuty' : 'minut'}.` : ''}`;
       out.push({ at, body });
     });
   }

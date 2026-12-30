@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import type { PropsWithChildren, ReactNode } from 'react';
-import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTheme, WIDE } from '@/constants/theme';
@@ -35,12 +35,14 @@ export function TabPage({ title, children }: PropsWithChildren<{ title: string }
   const wide = useWindowDimensions().width >= WIDE;
   return (
     <SafeAreaView edges={['top']} style={styles.screen}>
-      <ScrollView contentContainerStyle={[styles.content, wide && styles.contentWide]}>
-        <Txt kind="title" role="heading">
-          {title}
-        </Txt>
-        {children}
-      </ScrollView>
+      <KeyboardAvoidingView behavior="padding" style={styles.screen}>
+        <ScrollView contentContainerStyle={[styles.content, wide && styles.contentWide]}>
+          <Txt kind="title" role="heading">
+            {title}
+          </Txt>
+          {children}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

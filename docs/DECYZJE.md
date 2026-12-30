@@ -1,7 +1,7 @@
 # Decyzje
 
 1. **Bez skrótu do przegródki 5.** Wersja 0.1 miała przycisk „Znam, sprawdź mnie”, który przenosił słowo od razu do piątej. To było niezgodne z metodą.
-2. **Dzienna porcja nowych: 20** (do zmiany 0–100). Nietknięte nowe z poprzednich dni wliczają się do porcji.
+2. **Dzienna porcja nowych: 20** (do zmiany 0–500, także własna liczba). Nietknięte nowe z poprzednich dni wliczają się do porcji.
 3. **Pakiet zaliczony:** 90% słów w przegródce 5 lub nauczonych (do zmiany 70–100%). Otwarty pakiet się nie zamyka.
 4. **Nieznane nowe słowo to nie pomyłka** w statystykach.
 5. **Nie są pomyłką:** synonim (large zamiast big), słowo o tym samym brzmieniu przy pisaniu ze słuchu, brak „się”, brak polskich znaków, pisownia brytyjska. „Zalicz mimo to” ratuje, gdy w bazie brakuje tłumaczenia.
@@ -10,8 +10,9 @@
 8. **Wymowa z głosów systemu:** działa bez sieci i kluczy.
 9. **Po kolei, ale z przeskokiem.** Kolejność pakietów jest zalecana. Do dalszego pakietu N wpuszcza test: 5 losowych słów z pakietu N−1, wszystkie bez pomyłki. Jeden test wystarcza na dowolny skok, żeby poziom dało się wybrać od razu. Pominięte pakiety nie dają nowych słów, a fiszki będące w nauce zostają w swoich przegródkach. Do pominiętego można wrócić.
 10. **Jedna próba na godzinę.** Blokada zaczyna się ze startem testu, a znika po 5 na 5. Dlatego wyjście w trakcie liczy się jak pomyłka, a udany przeskok nie blokuje następnego.
-11. **Porcja dopasowana do czasu.** Uczeń wybiera minuty, a nie liczbę słów. Założenia: 8 sekund na fiszkę, nowa pokazuje się pierwszego dnia dwa razy. Najpierw liczą się powtórki, nowe wypełniają resztę, najwyżej jedna na minutę. Skutek: na początku nowych jest dużo, po przerwie w nauce przez jakiś czas mało albo wcale. Przy 85% dobrych odpowiedzi dzień nie wychodzi poza czas o więcej niż 35% (test w `leitner.test.ts`).
+11. **Porcja dopasowana do czasu.** Uczeń wybiera minuty (gotowe albo własne, 1–240), a nie liczbę słów. Założenia: 8 sekund na fiszkę, nowa pokazuje się pierwszego dnia dwa razy. Najpierw liczą się powtórki, nowe wypełniają resztę, najwyżej jedna na minutę. Skutek: na początku nowych jest dużo, po przerwie w nauce przez jakiś czas mało albo wcale. Przy 85% dobrych odpowiedzi dzień nie wychodzi poza czas o więcej niż 35% (test w `leitner.test.ts`).
 12. **Przypomnienia lokalne,** bez serwera: 0–4 dziennie o stałych godzinach, zaplanowane na 14 dni (iOS przyjmuje najwyżej 64). Po skończonej porcji milkną do jutra. Kto nie otwiera aplikacji przez dwa tygodnie, przestaje je dostawać.
 13. **Konto nieobowiązkowe, bez stałego hasła.** Jednorazowy kod z maila albo Google. Nie ma hasła, które można zapomnieć albo które mogłoby wyciec.
 14. **Postęp na koncie to jeden wiersz z całym stanem** (ten sam format co kopia w pliku) i numerem zapisu. Zapis udaje się tylko wtedy, gdy numer się zgadza; inaczej aplikacja pobiera nowszy stan, łączy go ze swoim i próbuje znowu. Przy łączeniu wygrywa późniejsza odpowiedź na fiszkę, a przy pierwszym logowaniu na urządzeniu ta, która zaszła dalej.
 15. **Baza na urządzeniu jest zawsze pierwsza.** Aplikacja działa bez sieci, a konto dogania ją najwyżej raz na minutę i przy wyjściu z aplikacji. Wylogowanie czyści urządzenie dopiero po udanym zapisie na koncie.
+16. **Konta na razie wyłączone.** Wystarcza zapis na urządzeniu i kopia w pliku. Kod kont zostaje, włącza go adres w `backend.ts`.

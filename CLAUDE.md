@@ -5,7 +5,7 @@ Expo SDK 58, React Native, TypeScript. Zasady Expo dla agentów: `AGENTS.md`. Me
 - Uruchomienie: `npm start`, potem `w` (przeglądarka) albo kod QR (Expo Go).
 - Reguły przegródek są tylko w `src/lib/leitner.ts`. Fiszka zmienia przegródkę wyłącznie przez `review()`.
 - Nowe pole w `State` dopisz w pięciu miejscach: `emptyState`, `META` w `db.ts`, `parseBackup`, `mergeStates` i test kopii.
-- Konta i postęp w sieci: Supabase, adres i klucz publiczny w `src/constants/backend.ts`, baza w `supabase/migrations`. Bez adresu aplikacja działa bez logowania. Inny serwer do testów: `EXPO_PUBLIC_SUPABASE_URL` i `EXPO_PUBLIC_SUPABASE_KEY`.
+- Konta i postęp w sieci (Supabase) są wyłączone: pusty adres w `src/constants/backend.ts`, baza w `supabase/migrations`, włączanie w `docs/KONTA.md`. Inny serwer do testów: `EXPO_PUBLIC_SUPABASE_URL` i `EXPO_PUBLIC_SUPABASE_KEY`.
 - `src/data/words.json` jest generowany. Tłumaczenia poprawiaj w `tools/curated.txt` i buduj bazę według `ZRODLA.md`.
 - `assets/box`, `src/constants/box-images.ts` i ikony są generowane:
   1. `node tools/pudelko/serwer.mjs <folder>` i otwórz http://localhost:5199 (potrzebna karta graficzna),

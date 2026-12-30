@@ -1,6 +1,6 @@
 # Konta: co trzeba ustawić w panelu Supabase
 
-Projekt „leitnergo” i tabela na postęp już są. Bez poniższych kroków logowanie jeszcze nie zadziała, a reszta aplikacji działa. Wszystko robi się raz, w [panelu projektu](https://supabase.com/dashboard/project/feicfasdjregsthkofil).
+**Konta są wyłączone** (decyzja 16): postęp zapisuje się tylko na urządzeniu. Żeby je włączyć, w `src/constants/backend.ts` wpisz adres `https://feicfasdjregsthkofil.supabase.co` i wykonaj poniższe kroki. Projekt „leitnergo” i tabela na postęp już są. Szablony maili (punkt 1.3) są ustawione, w SMTP brakuje tylko działającego hasła aplikacji Gmail. Wszystko robi się raz, w [panelu projektu](https://supabase.com/dashboard/project/feicfasdjregsthkofil).
 
 ## 1. Poczta z kodem
 
