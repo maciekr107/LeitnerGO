@@ -1,0 +1,1112 @@
+# Ręczne poprawki do słownika. Wiersze:
+#   słowo = tłumaczenie / tłumaczenie     nadpisuje tłumaczenia
+#   -słowo                                usuwa słowo z bazy
+#   +słowo                                zostawia formę odmienioną jako osobne słowo
+#   forma > słowo                         dolicza formę do słowa podstawowego
+#   ^Słowo                                pisownia wielką literą
+^I
+^English
+^OK
+the = ten / ta / to (przedimek określony)
+a = jakiś / jakaś (przedimek nieokreślony)
+be = być
+to = do / żeby
+and = i / oraz
+of = z / od (dopełniacz)
+that = że / tamten / to
+for = dla / za / na
+you = ty / wy / ciebie
+it = to / ono
+on = na
+at = przy / w / o
+not = nie
+he = on
+by = przez / przy / obok
+but = ale / lecz
+do = robić / czynić
+can = móc / umieć / puszka
+or = albo / lub
+your = twój / wasz
+all = wszystko / wszyscy / cały
+so = więc / tak
+get = dostać / otrzymać / zdobyć
+his = jego
+one = jeden / jedyny
+if = jeśli / jeżeli
+will = będzie (czas przyszły) / wola / testament
+like = lubić / jak / podobny do
+just = właśnie / tylko / po prostu
+about = o / około
+up = w górę / do góry
+out = na zewnątrz / poza
+what = co / jaki
+time = czas / raz / pora
+make = robić / tworzyć / wytwarzać
+no = nie / żaden
+who = kto / który
+their = ich
+her = jej / ją
+would = by / bym / byłby (tryb przypuszczający)
+year = rok
+people = ludzie / naród
+see = widzieć / zobaczyć
+go = iść / jechać
+some = trochę / kilka / jakiś
+its = jego / swój (rzeczy, zwierzęcia)
+them = ich / im / nimi
+look = patrzeć / wyglądać / spojrzenie
+than = niż / od
+want = chcieć
+first = pierwszy / najpierw
+after = po / potem jak
+him = jego / jemu / go
+into = do / w (do środka)
+two = dwa
+think = myśleć / sądzić
+over = nad / ponad / skończony
+any = jakikolwiek / żaden / jakiś
+then = wtedy / potem
+back = plecy / z powrotem / tył
+come = przychodzić / przyjść / przyjechać
+thing = rzecz / sprawa
+because = ponieważ / bo
+right = prawy / prawo / słuszny / dobrze
+use = używać / użycie
+where = gdzie / dokąd
+most = najbardziej / większość
+very = bardzo
+even = nawet / równy / parzysty
+should = powinien / powinno się
+may = móc (może) / być może
++may
+great = wielki / świetny
+too = zbyt / też / za
+why = dlaczego / czemu
+before = przed / zanim
+off = z / od / wyłączony
+tell = powiedzieć / opowiadać
+call = dzwonić / wołać / nazywać
+start = zaczynać / zacząć / początek
+down = w dół / na dole
+last = ostatni / zeszły / trwać
+help = pomagać / pomoc
+while = podczas gdy / chwila
+part = część / rola
+mean = znaczyć / oznaczać / podły
+home = dom / do domu
++best
+such = taki
+man = mężczyzna / człowiek
+keep = trzymać / zachować
+end = koniec / kończyć
+change = zmiana / zmieniać / drobne
++used
+used = używany / przyzwyczajony
+school = szkoła
+three = trzy
+woman = kobieta
+around = dookoła / wokół
+name = imię / nazwa / nazywać
++better
+always = zawsze
+team = zespół / drużyna
+put = kłaść / położyć / stawiać
+since = od / odkąd / ponieważ
+another = inny / kolejny / jeszcze jeden
+company = firma / przedsiębiorstwo / towarzystwo
+feel = czuć / czuć się
+under = pod / poniżej
+guy = facet / gość
+group = grupa
+friend = przyjaciel / przyjaciółka
+second = drugi / sekunda
+set = zestaw / ustawić / zbiór
+each = każdy
+lot = dużo / mnóstwo / los
+against = przeciw / przeciwko
+must = musieć
+city = miasto
+become = stać się / zostać (kimś)
+please = proszę / zadowalać
+ever = kiedykolwiek / zawsze
+might = móc (może by) / potęga
++might
+run = biegać / biec / prowadzić (firmę)
+hold = trzymać
++thought
+stop = zatrzymać / przestać / przystanek
+turn = skręcać / obracać / kolej
+money = pieniądze
+country = kraj / wieś
+post = post / poczta / słup
+order = zamówienie / porządek / rozkaz
++left
+left = lewy / lewo
+few = kilka / mało
+away = z dala / precz
+line = linia / kolejka
+hand = ręka / dłoń
+until = do / aż / dopóki nie
+happen = zdarzyć się / wydarzyć się
+care = opieka / troska / dbać
+power = moc / władza / siła
+government = rząd
+open = otwarty / otwierać
+real = prawdziwy / rzeczywisty
+top = szczyt / góra / wierzch
+large = duży
+party = impreza / partia
+watch = oglądać / zegarek / obserwować
+girl = dziewczyna / dziewczynka
+kill = zabijać / zabić
+issue = problem / kwestia / wydanie
+person = osoba
+however = jednak / jednakże
+leave = wyjeżdżać / opuszczać / zostawiać
+hope = nadzieja / mieć nadzieję
+law = prawo / ustawa
+move = ruszać / przesuwać / ruch
+include = zawierać / obejmować
+car = samochód / auto
+today = dzisiaj / dziś
+nothing = nic
+anything = cokolwiek / coś / nic
+result = wynik / rezultat
+four = cztery
+once = raz / kiedyś / gdy tylko
+season = sezon / pora roku
+study = studiować / uczyć się / badanie
+national = narodowy / krajowy
+meet = spotykać / poznać
+lead = prowadzić / ołów
+music = muzyka
+including = w tym / włącznie z
++including
+send = wysyłać / wysłać
+form = forma / formularz / tworzyć
+fall = spadać / upadek / jesień
+kind = rodzaj / miły
+though = chociaż / jednak
+follow = śledzić / podążać / iść za
+hit = uderzyć / uderzenie / przebój
+die = umierać / umrzeć
+kid = dzieciak / żartować
+course = kurs / danie / przebieg
+deal = umowa / interes / radzić sobie
+continue = kontynuować
+stay = zostać / pobyt
+mind = umysł / mieć coś przeciwko
+idea = pomysł / idea
+matter = sprawa / mieć znaczenie / materia
+everyone = każdy / wszyscy
+president = prezydent / prezes
+return = wracać / zwracać / powrót
++following
+following = następujący / następny
+whole = cały
+court = sąd / dwór / kort
+check = sprawdzać / sprawdzić / czek
+list = lista / spis
+five = pięć
+close = zamykać / bliski / blisko
+per = na / za
+room = pokój / miejsce
+office = biuro / urząd
+increase = wzrost / zwiększać
+grow = rosnąć / uprawiać
+food = jedzenie / żywność
+event = wydarzenie / zdarzenie
+date = data / randka
+release = wydanie / uwolnić / wypuścić
+able = zdolny / w stanie (coś zrobić)
+human = ludzki / człowiek
+act = działać / czyn / akt
+rate = stawka / tempo / oceniać
+half = połowa / pół
++given
+given = dany / biorąc pod uwagę
+type = typ / rodzaj / pisać na klawiaturze
+provide = dostarczać / zapewniać
+vote = głosować / głos
+sound = dźwięk / brzmieć
+okay = w porządku / dobrze
+ok = w porządku / dobrze
+bit = kawałek / odrobina / trochę
+wrong = zły / błędny / niewłaściwy
+wait = czekać
+age = wiek
+known = znany
++known
+lost = zagubiony / stracony
++lost
+present = obecny / prezent / teraźniejszość
+project = projekt
+pretty = ładny / całkiem
++building
+share = dzielić się / udostępniać / udział
+miss = tęsknić / chybić / przegapić / panna
+else = jeszcze / inny
+happy = szczęśliwy / zadowolony
+note = notatka / nuta / zauważyć
+phone = telefon / dzwonić
+international = międzynarodowy
+past = przeszłość / przeszły / obok
+expect = oczekiwać / spodziewać się
+claim = twierdzić / roszczenie
+due = należny / spodziewany / z powodu
+require = wymagać / potrzebować
+picture = obraz / zdjęcie
+pass = mijać / zdać / podać / przepustka
+account = konto / rachunek
+site = miejsce / strona internetowa
+appear = pojawiać się / wydawać się
+cover = okładka / przykrywać
+late = późny / spóźniony / późno
+morning = rano / poranek
+pick = wybierać / zbierać
+third = trzeci
+stand = stać / znosić / stoisko
+strong = silny / mocny
+near = blisko / bliski / obok
+either = albo / którykolwiek / też nie
+yourself = siebie / się / sam (ty)
+myself = siebie / się / sam (ja)
+himself = siebie / się / sam (on)
+itself = siebie / się / samo
+themselves = siebie / się / sami
+baby = niemowlę / dziecko
+road = droga / ulica
+charge = opłata / ładować / oskarżenie
+rather = raczej / dość
+whether = czy
+major = główny / poważny / major
+land = ziemia / ląd / lądować
+among = wśród / pomiędzy
+clear = jasny / wyraźny / czyścić
+college = uczelnia / szkoła wyższa
+lose = tracić / zgubić / przegrać
+wear = nosić / mieć na sobie
+reach = sięgać / osiągać / docierać
+cut = ciąć / kroić / cięcie
+living = żywy / utrzymanie
++living
+figure = postać / liczba / figura
+although = chociaż / mimo że
+fun = zabawa / frajda
+trade = handel / wymiana / handlować
+complete = kompletny / ukończyć / całkowity
+parent = rodzic
+fine = w porządku / świetny / grzywna
+board = tablica / deska / zarząd
+fast = szybki / szybko / pościć
+march = marsz / maszerować
+enjoy = cieszyć się / lubić
+match = mecz / zapałka / pasować
+save = ratować / oszczędzać / zapisać
+six = sześć
+behind = za / z tyłu
+join = dołączyć / łączyć
+drop = upuścić / kropla / spadek
+interest = zainteresowanie / odsetki
+wish = życzyć / życzenie
+fan = fan / wentylator
+ready = gotowy
+center = centrum / środek
+former = były / poprzedni
+allow = pozwalać / zezwalać
+current = obecny / aktualny / prąd
+value = wartość / cenić
+relationship = związek / relacja
++feeling
+couple = para / kilka
+rest = odpoczynek / reszta / odpoczywać
+dog = pies
+lie = kłamać / leżeć / kłamstwo
+mark = znak / ocena / oznaczyć
+industry = przemysł / branża
+self = własne ja / sam
+break = łamać / zepsuć / przerwa
+produce = produkować / wytwarzać
+across = przez / po drugiej stronie / w poprzek
+bill = rachunek / projekt ustawy / banknot
+catch = łapać / złapać
+focus = skupiać się / skupienie
+security = bezpieczeństwo / ochrona
+page = strona
+article = artykuł
++meeting
+remain = pozostawać
+common = wspólny / powszechny
+size = rozmiar / wielkość
+sex = seks / płeć
+card = karta / kartka
+standard = standard / standardowy
+practice = praktyka / ćwiczyć
+store = sklep / przechowywać
+relate = odnosić się / wiązać się
+hate = nienawidzić / nienawiść
+individual = indywidualny / jednostka / osoba
+performance = występ / wydajność / przedstawienie
+guess = zgadywać / przypuszczać
+piece = kawałek / część / sztuka
+raise = podnieść / wychowywać / podwyżka
+learn = uczyć się / dowiedzieć się
+photo = zdjęcie / fotografia
+score = wynik / zdobyć punkt
+round = okrągły / runda
+serve = służyć / podawać
+-st
+stage = scena / etap
+throw = rzucać / rzucić
+military = wojskowy / wojsko
+personal = osobisty
+-won
+won > win
+paper = papier / gazeta / artykuł
+hot = gorący / ostry
+drive = prowadzić (auto) / jechać / napęd
+leader = przywódca / lider
+hello = cześć / dzień dobry / halo
++training
+track = tor / ślad / śledzić
+gold = złoto / złoty
+finally = w końcu / wreszcie
+race = wyścig / rasa
+train = pociąg / trenować / szkolić
+plant = roślina / fabryka / sadzić
++reading
+certain = pewny / pewien
+worth = wart / wartość
+fail = zawieść / nie udać się / oblać
+wonder = zastanawiać się / cud
+lower = niższy / obniżać
+ball = piłka / kula / bal
+cup = filiżanka / kubek / puchar
+sport = sport
+fly = latać / mucha
+concern = dotyczyć / troska / martwić
+chief = szef / główny
+draw = rysować / remis
+rock = skała / rock
+gun = broń palna / pistolet
+stuff = rzeczy / coś
+code = kod
+whatever = cokolwiek / wszystko jedno
++writing
+beat = bić / pokonać / rytm
+oil = olej / ropa
+box = pudełko / boks
+direct = bezpośredni / kierować
+lady = pani / dama
+coach = trener / autokar
+minister = minister / pastor
+sleep = spać / sen
+upon = na / po
+simple = prosty
+clean = czysty / czyścić
+search = szukać / wyszukiwanie
+compare = porównywać
+reduce = zmniejszać / ograniczać
+cross = krzyż / przechodzić (przez)
+football = piłka nożna
+cannot = nie móc
+mine = mój / moje / kopalnia
+staff = personel / pracownicy
+river = rzeka
+worry = martwić się / zmartwienie
+manage = zarządzać / dać radę
+economic = gospodarczy / ekonomiczny
++involved
+involved = zaangażowany
+century = wiek / stulecie
+statement = oświadczenie / stwierdzenie
+operate = działać / obsługiwać / operować
+section = sekcja / część
+subject = temat / przedmiot
++born
+damn = cholera / przeklęty
++written
+sort = rodzaj / sortować
+detail = szczegół
+fit = pasować / w dobrej formie
+tour = wycieczka / trasa / zwiedzać
+realize = zdać sobie sprawę / uświadomić sobie
+arm = ramię / ręka
+bar = bar / pręt / sztabka
+seven = siedem
+ten = dziesięć
+eight = osiem
+nine = dziewięć
+supply = dostawa / zaopatrywać / podaż
+associate = kojarzyć / współpracownik
+rise = wzrastać / wschodzić / wzrost
+count = liczyć / hrabia
+earth = ziemia / Ziemia
+content = zawartość / treść / zadowolony
+worker = pracownik / robotnik
+file = plik / akta / pilnik
+laugh = śmiać się / śmiech
+doctor = lekarz / doktor
+towards = w kierunku / ku
+toward = w kierunku / ku
+computer = komputer
+master = mistrz / pan / opanować
+arrive = przybywać / przyjechać
+conference = konferencja
+association = stowarzyszenie / skojarzenie
++missing
+cold = zimny / przeziębienie / zimno
+straight = prosty / prosto
+recent = niedawny / ostatni
+refer = odnosić się / skierować
+measure = mierzyć / miara / środek
+finish = kończyć / skończyć / koniec
+launch = uruchomić / wprowadzić na rynek / start
+shall = będzie / powinien (formalnie)
+protect = chronić
+band = zespół / opaska
+addition = dodatek / dodawanie
+host = gospodarz / prowadzący / gościć
++married
+tonight = dziś wieczorem / dziś w nocy
+ass = tyłek / osioł
+except = oprócz / z wyjątkiem
+capital = stolica / kapitał
+centre = centrum / środek
++limited
++provided
+provided = pod warunkiem że
++united
++based
+based = oparty / z siedzibą
+are > be
+is > be
+was > be
+were > be
+been > be
+am > be
+did > do
+does > do
+done > do
+doing > do
+going > go
+went > go
+gone > go
+came > come
+saw > see
+seen > see
+men > man
+women > woman
+felt > feel
+making > make
+taken > take
+wanted > want
+moving > move
+waiting > wait
+allowed > allow
+running > run
+saying > say
+working > work
+has > have
+had > have
++being
+being = istota / bycie
+said > say
+got > get
+found > find
+could = móc (mógłby) / potrafić (przeszłość)
++could
+-shit
+-fuck
+-fucking
+-fucked
+-fucker
+-bullshit
+-bitch
+-cock
+-pussy
+-cunt
+-nigger
+-nigga
+-whore
+-slut
+-faggot
+-fag
+-asshole
+-motherfucker
+-cum
+-tit
+-tits
+-shitty
+-wank
+-porn
+-blowjob
+-dildo
+# --- miejsca 1000-2600 ---
+trip = wycieczka / podróż / potknąć się
+-anti
+-mid
+-re
+-ca
+-la
+-id
+-sub
+-don
+-ma
+-japan
+-smith
+-tom
+-harry
+-jones
+-lee
+-wale
+-jack
+-frank
+-ray
+-chad
+-turkey
+-china
+-pat
+-rob
+-dick
+-peter
+-kelly
+-randy
+-carol
+-kent
+-bob
+-scot
+-sally
+-moody
+-wesley
+-ann
+-roger
+-jean
+-joe
+-mike
+-jimmy
+-al
+-ha
+-san
+-van
+-de
+-du
+-en
+-le
+-el
+-et
+-ad
+-pa
+-da
+adult = dorosły
+excite = ekscytować
+exciting = ekscytujący
+excited = podekscytowany
+leading = czołowy / wiodący
+shop = sklep / robić zakupy
+item = przedmiot / rzecz / pozycja
+waste = marnować / odpady
+reference = odniesienie / referencja
+senior = starszy
+strike = strajk / uderzać
+trump = atut
+schedule = harmonogram / plan
+facility = obiekt / placówka
+clothe > clothes
+clothes = ubrania
+politic > politics
+politics = polityka
+overall = ogólny / ogółem
+speaking > speak
+supposed = rzekomy / mający (coś zrobić)
+thus = zatem / w ten sposób
+suit = garnitur / pasować
+primary = główny / podstawowy
+bet = zakład / zakładać się
+closed > close
+driving > drive
+walking > walk
+learned > learn
+eating > eat
+drinking > drink
+fighting > fight
+breaking > break
+finished > finish
+learning = nauka / uczenie się
+smart = mądry / inteligentny / elegancki
+broken = zepsuty / złamany
+standing > stand
+combine = łączyć
+budget = budżet
+lock = zamek / zamykać na klucz
+estate = posiadłość / majątek
+wedding = ślub / wesele
+edge = krawędź / brzeg
+mobile = mobilny / przenośny
+prior = wcześniejszy / uprzedni
+hire = zatrudniać / wynajmować
+actual = rzeczywisty / faktyczny
+signed > sign
+whom = kogo / komu
+zone = strefa
+exercise = ćwiczenie / ćwiczyć
+twitter = ćwierkać / świergot
+forced > force
+affect = wpływać (na coś)
+effect = skutek / efekt
+prime = główny / pierwszorzędny
+relation = relacja / stosunek
+acting = aktorstwo / pełniący obowiązki
+grant = przyznać / dotacja
+bond = więź / obligacja
+billion = miliard
+trillion = bilion
+suck = ssać / być do bani
+argument = kłótnia / argument
+background = tło / pochodzenie
+capture = schwytać / uchwycić
+basis = podstawa
+defend = bronić
+advance = postęp / zaliczka / posuwać się naprzód
+contribute = wnosić wkład / przyczyniać się
+cry = płakać / krzyk
+engineer = inżynier
+graduate = absolwent / ukończyć studia
+crash = wypadek / zderzenie / awaria
+herself = siebie / się / sam (ona)
+impossible = niemożliwy
+unable = niezdolny / nie w stanie
+expand = rozszerzać / powiększać
+tie = krawat / wiązać / remis
+mount = góra / wspinać się / montować
+crew = załoga / ekipa
+tend = mieć skłonność / zwykle (coś robić)
+grab = chwycić / złapać
+lovely = śliczny / uroczy
+bay = zatoka
+adopt = adoptować / przyjąć
+lay = kłaść / położyć
+colour > color
+programme > program
+favourite > favorite
+favorite = ulubiony
+behaviour > behavior
+labour > labor
+labor = praca / siła robocza / poród
+neighbour > neighbor
+favour > favor
+honour > honor
+theatre > theater
+defence > defense
+centre > center
+licence > license
+organisation > organization
+favor = przysługa / popierać
+delay = opóźnienie / opóźniać
+corporation = korporacja
+error = błąd
+asset = atut / składnik majątku
+massive = ogromny / masywny
+decline = spadek / odmówić / maleć
+instance = przykład / przypadek
+rush = spieszyć się / pośpiech
+afraid = przestraszony / bojący się
+minimum = minimum
+mate = kumpel / partner
+domestic = krajowy / domowy
+expensive = drogi (kosztowny)
+dear = drogi (kochany)
+troop = oddział / grupa
+trick = sztuczka / podstęp
+appoint = mianować / wyznaczyć
+scale = skala / łuska / waga
+lying > lie
+dying > die
+planned > plan
+shared > share
+affected > affect
+applied > apply
+upset = zmartwiony / zdenerwować
+max = maksimum
+vary = różnić się / zmieniać się
+friendly = przyjazny
+comfortable = wygodny
+relative = krewny / względny
+passenger = pasażer
+photograph = fotografia / zdjęcie / fotografować
+strange = dziwny
+broad = szeroki
+proposal = propozycja / oświadczyny
+committed = zaangażowany / oddany
+submit = przesłać / złożyć (np. wniosek)
+suicide = samobójstwo
+cancel = anulować / odwołać
+aircraft = samolot / statek powietrzny
+pitch = boisko / rzut / ton
+considering = biorąc pod uwagę
+assembly = zgromadzenie / montaż
+coverage = zasięg / relacja (w mediach)
+household = gospodarstwo domowe
+catholic = katolicki / katolik
+^Catholic
+custom = zwyczaj / niestandardowy
+ourselves = siebie / się / sami (my)
+manner = sposób
+marine = morski
+afford = pozwolić sobie (finansowo)
+recall = przypominać sobie
+permit = zezwolenie / zezwalać
+granted > grant
+saint = święty
+spin = kręcić się / obrót
+republican = republikański / republikanin
+tear = łza / rozedrzeć
+pool = basen / pula / bilard
+novel = powieść / nowatorski
+fashion = moda / sposób
+status = status / stan
+rose = róża
+bear = niedźwiedź / znosić
+appeal = apel / odwołanie / podobać się
+settle = osiedlić się / rozstrzygnąć
+conduct = prowadzić / przeprowadzać
+admit = przyznać się / wpuścić
+executive = dyrektor / wykonawczy
+select = wybierać
+firm = firma / stanowczy
+tip = napiwek / wskazówka / czubek
+argue = kłócić się / argumentować
+refuse = odmówić / odrzucić
+register = rejestrować / rejestr
+fat = tłuszcz / gruby
+payment = płatność / zapłata
+champion = mistrz
+regard = uważać / dotyczyć / szacunek
+regarding = odnośnie / w sprawie
+serving > serve
+# --- miejsca 2600-3900 ---
+-yo
+-jay
+-rep
+-trans
+-doc
+-con
+-del
+-rick
+-li
+-ab
+-khan
+-warren
+-carter
+-cooper
+-marshall
+-diva
+-mare
+-ho
+-xi
+-cc
+-pc
+-timothy
+-dana
+-yale
+-oz
+-holland
+-griffin
+-barb
+-madeleine
+-natal
+-negro
+-gypsy
+-einstein
+-vat
+-cis
+-cant
+-piss
+-pissed
+-jasper
+-phoenix
+-guinea
+-patty
+-paddy
+-sol
+-eve
+-swift
+-mason
+-turner
+-robin
+-napoleon
+-capitol
+-moor
+-ew
+-pow
+-soviet
+complicated = skomplikowany
+walker = piechur / spacerowicz
+output = wynik / produkcja / wydajność
+float = unosić się / pływać (na powierzchni)
+offensive = obraźliwy / ofensywa
+crop = plon / uprawa / przyciąć
+loving = kochający
+enforcement = egzekwowanie / wymuszanie
+successfully = z powodzeniem / pomyślnie
+dismiss = odrzucić / zwolnić / odprawić
+routine = rutyna / rutynowy
+trash = śmieci
+foster = wspierać / rozwijać / zastępczy (rodzic)
+utility = użyteczność / media (prąd, woda)
+behalf = imieniu (w czyimś) / korzyść
+derive = pochodzić / czerpać
+assess = oceniać / szacować
+buck = dolec / kozioł
+handed > hand
+skip = pominąć / przeskoczyć
+composition = kompozycja / skład / wypracowanie
+trailer = przyczepa / zwiastun
+resist = opierać się / stawiać opór
+convinced = przekonany
+consideration = rozważenie / wzgląd
+disability = niepełnosprawność
+outfit = strój
+dare = odważyć się / śmieć / wyzwanie
+abroad = za granicą
+impose = narzucać / nałożyć
+incredibly = niewiarygodnie / niesamowicie
+increasingly = coraz bardziej
+shaped > shape
+drove > drive
+stolen > steal
+buried > bury
+forgotten > forget
+touched > touch
+packed > pack
+damaged > damage
+acquired > acquire
+separated > separate
+employed > employ
+tied > tie
+vital = kluczowy / niezbędny / życiowy
+resign = zrezygnować / podać się do dymisji
+glory = chwała / sława
+butt = tyłek / pośladki
+bias = uprzedzenie / stronniczość
+recognise > recognize
+organise > organize
+realise > realize
+analyse > analyze
+apologise > apologize
+rumour > rumor
+flavour > flavor
+harbour > harbor
+humour > humor
+grey > gray
+metre > meter
+meter = metr / licznik
+tyre > tire
+tire = opona / męczyć
+mum > mom
+mom = mama
+plough > plow
+offence > offense
+asleep = śpiący / pogrążony we śnie
+hint = wskazówka / podpowiedź / aluzja
+entity = jednostka / podmiot / byt
+judgment = osąd / wyrok
+default = domyślny / niewypłacalność
+negotiate = negocjować
+offense = obraza / wykroczenie
+acquire = nabyć / zdobyć
+sec = sekunda (skrót)
+equity = kapitał własny / sprawiedliwość
+conservation = ochrona (przyrody) / konserwacja
+guidance = wskazówki / poradnictwo
+substantial = znaczny / istotny
+wildlife = dzika przyroda
+differ = różnić się
+steady = stały / równomierny
+intent = zamiar / intencja
+bearing = łożysko / postawa
+extract = wyciąg / wydobywać
+hardware = sprzęt / narzędzia
+prompt = szybki / skłonić / podpowiedź
+heal = leczyć / goić się
+admission = wstęp / przyjęcie / przyznanie się
+seize = chwycić / przejąć
+eligible = uprawniony / kwalifikujący się
+furniture = meble
+awkward = niezręczny / niezgrabny
+remarkable = niezwykły / wybitny
+gut = jelito / przeczucie
+pad = podkładka / notes
+crucial = kluczowy
+surprising = zaskakujący
+initiate = rozpocząć / zapoczątkować
+stab = dźgnąć / pchnięcie nożem
+bounce = odbijać się
+ethic = etyka
+behave = zachowywać się
+revise = poprawiać / powtarzać (materiał)
+wrestle = zmagać się / uprawiać zapasy
+deploy = rozmieścić / wdrożyć
+apology = przeprosiny
+rude = niegrzeczny / nieuprzejmy
+rating = ocena / notowanie
+cartoon = kreskówka / rysunek satyryczny
+hood = kaptur / maska (auta)
+enhance = ulepszać / zwiększać
+consistently = konsekwentnie / stale
+functional = funkcjonalny / działający
+naval = morski (wojenny)
+premise = przesłanka / założenie
+inning = runda (w baseballu)
+elder = starszy / starsza osoba
+completion = ukończenie
+seller = sprzedawca
+toss = rzucać / rzut
+dirt = brud / ziemia
+corn = kukurydza
+submission = zgłoszenie / uległość
+exploration = eksploracja / badanie
+^Polish
+polish = polski / polerować
+derby = derby
+danish = duński
+^Danish
+bible = biblia
+titanic = gigantyczny / tytaniczny
+nordic = nordycki
+^Nordic
+bohemian = cygański / artystyczny
+goose = gęś
+buffalo = bawół
+orient = ukierunkować / orientować się
+hamlet = wioska / osada
+ram = baran / taranować
+ruby = rubin
+lily = lilia
+tertiary = trzeciorzędny
+rip = rozdzierać / rozdarcie
+punch = uderzyć pięścią / cios
+dancer = tancerz / tancerka
+interior = wnętrze / wewnętrzny
+burgundy = bordowy
+january = styczeń
+february = luty
+april = kwiecień
+june = czerwiec
+july = lipiec
+august = sierpień
+september = wrzesień
+october = październik
+november = listopad
+december = grudzień
+monday = poniedziałek
+tuesday = wtorek
+wednesday = środa
+thursday = czwartek
+friday = piątek
+saturday = sobota
+sunday = niedziela
+american = amerykański / Amerykanin
+british = brytyjski
+german = niemiecki / Niemiec
+french = francuski
+spanish = hiszpański
+italian = włoski / Włoch
+russian = rosyjski / Rosjanin
+chinese = chiński
+japanese = japoński
+european = europejski / Europejczyk
+christian = chrześcijański / chrześcijanin
+christmas = Boże Narodzenie
+easter = Wielkanoc
+^January
+^February
+^April
+^June
+^July
+^August
+^September
+^October
+^November
+^December
+^Monday
+^Tuesday
+^Wednesday
+^Thursday
+^Friday
+^Saturday
+^Sunday
+^American
+^British
+^German
+^French
+^Spanish
+^Italian
+^Russian
+^Chinese
+^Japanese
+^European
+^Christian
+^Christmas
+^Easter
+# --- skróty i imiona z dalszych miejsc ---
+-pt
+-pl
+-pend
+-yr
+-col
+-dept
+-az
+-si
+-es
+-amp
+-tex
+-rand
+-dirk
+-dexter
+-bonnie
+-wade
+-mitch
+-spook
+-bel
+-cad
+-bong
+-mmm
+-woah
+-bash
+-champ
+intake = spożycie / pobór
+uphold = podtrzymać / utrzymać w mocy
+severity = surowość / dotkliwość
+divert = przekierować / odwrócić
+imagery = obrazowanie / obrazy
+defy = przeciwstawiać się
+embed = osadzić
+deduct = odliczyć / potrącić
+-hp
+-lo
+-te
+-ar
+-bi
+-bp
+-ti
+-mu
+-ou
+-ut
+-nu
+-om
+-ly
+-em
+okay > ok
+towards > toward
+cheque > check
+neighbourhood > neighborhood
+fibre > fiber
+jewellery > jewelry
+civilisation > civilization
+armour > armor
+favourable > favorable
+honourable > honorable
+colourful > colorful
+endeavour > endeavor
+litre > liter
