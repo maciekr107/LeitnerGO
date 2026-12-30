@@ -1,6 +1,6 @@
 # Konta: co trzeba ustawić w panelu Supabase
 
-Aplikacja działa bez tego, tylko bez logowania. Wszystko robi się raz.
+Projekt „leitnergo” i tabela na postęp już są. Bez poniższych kroków logowanie jeszcze nie zadziała, a reszta aplikacji działa. Wszystko robi się raz, w [panelu projektu](https://supabase.com/dashboard/project/feicfasdjregsthkofil).
 
 ## 1. Poczta z kodem
 
@@ -20,7 +20,7 @@ Wbudowana poczta Supabase wysyła wyłącznie na adresy członków zespołu, kil
 
 ## 2. Google
 
-1. [Google Cloud Console](https://console.cloud.google.com/auth/clients) → nowy klient OAuth typu **Web application**. Jako Authorized redirect URI wpisz `https://<projekt>.supabase.co/auth/v1/callback`.
+1. [Google Cloud Console](https://console.cloud.google.com/auth/clients) → nowy klient OAuth typu **Web application**. Jako Authorized redirect URI wpisz `https://feicfasdjregsthkofil.supabase.co/auth/v1/callback`.
 2. Supabase → Authentication → Sign In / Providers → Google: włącz i wklej Client ID oraz Client Secret. Przycisk w aplikacji pojawi się sam.
 3. Authentication → URL Configuration → Redirect URLs: dodaj `leitnergo://**`, a na czas testów także `exp://**` (Expo Go) i `http://localhost:8081/**` (przeglądarka). Dwa ostatnie usuń przed publikacją.
 
