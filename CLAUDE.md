@@ -24,4 +24,4 @@ Expo SDK 58, React Native, TypeScript. Zasady Expo dla agentów: `AGENTS.md`. Me
 
 ## Publikacja
 
-Jeszcze nieopublikowane. Przed pierwszą publikacją `/security-review`.
+Publiczne repo: https://github.com/maciekr107/LeitnerGO. Commity z adresem noreply GitHuba (ustawiony w lokalnym `git config`). Nowa wersja: podnieś `version` i `android.versionCode` w `app.json`, `tools/apk.ps1`, potem `gh release create vX.Y.Z dist/LeitnerGO.apk`. Przed sklepami jeszcze raz `/security-review`.

@@ -1,6 +1,37 @@
 # LeitnerGO
 
-Aplikacja na Androida i iOS (React Native, Expo SDK 58) do nauki angielskich słów metodą Leitnera: 10 000 najczęstszych słów w 20 pakietach po 500 i narysowane pudełko z pięcioma przegródkami.
+Nauka angielskich słów metodą Leitnera, na Androida, iOS i do podglądu w przeglądarce. 10 000 najczęstszych słów w 20 pakietach po 500 i pudełko z pięcioma przegródkami, w którym widać, gdzie jest każda fiszka.
+
+*English: a Leitner-box flashcard app that teaches Polish speakers the 10,000 most common English words. Built with Expo and React Native.*
+
+<p>
+  <img src="docs/zrzuty/pudelko.jpg" width="250" alt="Pudełko z pięcioma przegródkami i 35 fiszkami na dziś">
+  <img src="docs/zrzuty/nauka.jpg" width="250" alt="Fiszka z polskim znaczeniem i polem na angielskie słowo">
+  <img src="docs/zrzuty/pakiety.jpg" width="250" alt="Lista pakietów po 500 słów">
+</p>
+
+**[Pobierz na Androida (APK)](https://github.com/maciekr107/LeitnerGO/releases/latest)**: wersja testowa dla telefonów 64-bitowych, działa bez internetu i bez konta.
+
+## Jak to działa
+
+| Przegródka | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Powtórka | codziennie | co 2 dni | co 4 dni | co tydzień | co 2 tygodnie |
+
+Znana fiszka idzie o jedną przegródkę dalej, nieznana wraca do pierwszej. Po dobrej odpowiedzi w piątej słowo jest nauczone.
+
+- **Porcja dopasowana do czasu.** Wybierasz, ile minut dziennie masz, a aplikacja dobiera do tego liczbę nowych słów. Powtórki mają pierwszeństwo.
+- **Odpowiedź się wpisuje.** Po angielsku, po polsku albo ze słuchu. Synonim, brytyjska pisownia i brak polskich znaków nie są pomyłką.
+- **Wymowa i zapis fonetyczny,** brytyjskie albo amerykańskie, także wolniej.
+- **Przeskok pakietów.** Znasz już podstawy? 5 dobrych odpowiedzi na 5 otwiera dalszy pakiet.
+- **Przypomnienia** do 4 razy dziennie, które milkną po skończonej nauce.
+- **Postęp zostaje na urządzeniu.** Kopię w pliku zrobisz i wczytasz w Ustawieniach.
+
+Aplikacja jest w fazie testów. W tłumaczeniach zdarzają się błędy; każde można poprawić w aplikacji.
+
+## Technologia
+
+Expo SDK 58, React Native, TypeScript, SQLite. Reguły nauki są w czystych funkcjach z testami (`src/lib`), a grafiki pudełka liczy własny renderer (`tools/pudelko`). Więcej: [specyfikacja](SPEC.md) i [decyzje](docs/DECYZJE.md).
 
 ## Uruchomienie
 
@@ -28,4 +59,4 @@ Potrzebne są JDK 17 w `~\Android\jdk-17` oraz w `~\Android\sdk`: platforma 37.0
 
 ## Licencje
 
-Baza słów (`src/data/words.json`): CC BY-SA 4.0, źródła w [ZRODLA.md](ZRODLA.md). Konfiguracja projektu pochodzi z [expo-local-first-starter](https://github.com/maciekr107/expo-local-first-starter) (MIT).
+Kod: [MIT](LICENSE). Baza słów (`src/data/words.json`): CC BY-SA 4.0, źródła w [ZRODLA.md](ZRODLA.md). Konfiguracja projektu pochodzi z [expo-local-first-starter](https://github.com/maciekr107/expo-local-first-starter) (MIT).
