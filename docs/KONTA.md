@@ -4,11 +4,23 @@ Projekt „leitnergo” i tabela na postęp już są. Bez poniższych kroków lo
 
 ## 1. Poczta z kodem
 
-Wbudowana poczta Supabase wysyła wyłącznie na adresy członków zespołu, kilka maili na godzinę, a w nowym darmowym projekcie nie pozwala zmienić treści maila. Dlatego potrzebny jest własny serwer SMTP, na przykład Brevo albo Resend.
+Wbudowana poczta Supabase wysyła wyłącznie na adresy członków zespołu, kilka maili na godzinę, a w nowym darmowym projekcie nie pozwala zmienić treści maila. Dlatego potrzebny jest własny serwer SMTP.
 
-1. Załóż konto u dostawcy poczty, potwierdź adres albo domenę nadawcy i skopiuj dane SMTP.
-2. Supabase → Authentication → Emails → SMTP Settings: włącz własny SMTP i wklej dane.
-3. Authentication → Emails → Templates: w szablonach **Magic link or OTP** i **Confirm sign up** ustaw temat `Hasło do LeitnerGO: {{ .Token }}` i treść:
+Bez własnej domeny: Gmail z hasłem aplikacji. Brevo podmienia nadawcę z gmail.com na swój adres i samo nazywa to rozwiązaniem tymczasowym, a takie maile mogą trafiać do spamu. Gmail pozwala wysłać do 500 maili dziennie, nowe konto może mieć mniejszy limit. Przed publikacją w sklepach lepiej kupić domenę i przejść na Resend albo Brevo.
+
+1. Załóż osobne konto Gmail dla aplikacji (odbiorcy widzą ten adres), włącz w nim weryfikację dwuetapową i utwórz [hasło aplikacji](https://myaccount.google.com/apppasswords).
+2. Supabase → [Authentication → SMTP](https://supabase.com/dashboard/project/feicfasdjregsthkofil/auth/smtp): włącz własny SMTP i wpisz:
+
+   | Pole | Wartość |
+   |---|---|
+   | Sender email | adres konta Gmail |
+   | Sender name | `LeitnerGO` |
+   | Host | `smtp.gmail.com` |
+   | Port | `465` |
+   | Username | adres konta Gmail |
+   | Password | hasło aplikacji, bez spacji |
+
+3. [Authentication → Emails → Templates](https://supabase.com/dashboard/project/feicfasdjregsthkofil/auth/templates): w szablonach **Magic link or OTP** i **Confirm sign up** ustaw temat `Hasło do LeitnerGO: {{ .Token }}` i treść:
 
    ```html
    <p>Twoje jednorazowe hasło do LeitnerGO:</p>
