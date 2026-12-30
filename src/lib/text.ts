@@ -1,4 +1,6 @@
-// Polskie odmiany i daty.
+// Polskie odmiany, daty i podpowiedzi.
+
+import type { Entry, Nudge } from './answers';
 
 const nf = new Intl.NumberFormat('pl-PL');
 export const num = (n: number) => nf.format(n);
@@ -26,4 +28,17 @@ export function inDays(n: number): string {
 
 export function dayLabel(day: number): string {
   return new Date(day * 864e5).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+/** Odpowiedź, która nie jest pomyłką, ale nie o to słowo chodzi. */
+export function nudgeText(n: Nudge, word: Entry): string {
+  const size = `${word.en.length} ${plural(word.en.length, 'literę', 'litery', 'liter')}`;
+  switch (n.kind) {
+    case 'synonym':
+      return `„${n.typed}” też pasuje, ale ta fiszka ma inne słowo: na „${word.en[0]}”, ${size}.`;
+    case 'homophone':
+      return `„${n.typed}” brzmi tak samo, ale tu chodzi o znaczenie: ${word.pl.join(', ')}.`;
+    case 'reflexive':
+      return n.add ? 'Prawie: dopisz „się”.' : 'Prawie: tu bez „się”.';
+  }
 }

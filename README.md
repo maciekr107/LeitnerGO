@@ -14,7 +14,7 @@ npm start
 - **Telefon:** zainstaluj Expo Go (ze sklepu, w wersji z obsługą SDK 58) i zeskanuj kod QR z terminala. Telefon i komputer muszą być w tej samej sieci.
 - **Komputer:** naciśnij `w` albo kliknij dwukrotnie `Uruchom LeitnerGO.cmd`. Do słuchania słów użyj Edge albo Chrome, bo mają angielskie głosy.
 
-Postęp zapisuje się na urządzeniu, w lokalnej bazie. Kopię zrobisz i wczytasz w Ustawieniach.
+Postęp zapisuje się na urządzeniu, w lokalnej bazie. Po zalogowaniu (nieobowiązkowym) także na koncie, więc wraca na innym telefonie. Kopię w pliku zrobisz i wczytasz w Ustawieniach. Co ustawić, żeby działało logowanie: [docs/KONTA.md](docs/KONTA.md).
 
 ## Licencje
 

@@ -11,8 +11,17 @@ test('kopia odtwarza cały postęp', () => {
   s.dealt = { day: 19, count: 20 };
   s.edits.cat = ['kot', 'kocur'];
   s.settings.mode = 'listen';
-  s.unlocked = 2;
+  s.settings.minutes = 15;
+  s.settings.reminders = 3;
+  s.unlocked = 4;
+  s.skipped = [2, 3];
+  s.trial = 1.7e12;
+  s.changedAt = 1.8e12;
   assert.deepEqual(parseBackup(serialize(s)), s);
+  // Kopia nie zdradza, czyje to konto, i nikogo do niego nie podłącza.
+  const linked = { ...s, link: { user: 'u1', email: 'a@b.pl', rev: 3, dirty: false } };
+  assert.ok(!/u1|a@b/.test(serialize(linked)));
+  assert.deepEqual(parseBackup(serialize(linked)), s);
 });
 
 test('obcy albo uszkodzony plik jest odrzucany, a złe wpisy pomijane', () => {
@@ -22,7 +31,10 @@ test('obcy albo uszkodzony plik jest odrzucany, a złe wpisy pomijane', () => {
   const dirty = {
     format: 'leitnergo-2',
     cards: { cat: { box: 9, due: 1, seen: true, ok: 0, bad: 0 }, dog: 'x', cow: null },
-    settings: { mode: 'x', newPerDay: -1, passPercent: 5 },
+    settings: { mode: 'x', newPerDay: -1, passPercent: 5, minutes: 1.5, reminders: 9 },
+    skipped: [0, 'x', -3],
+    trial: '5',
+    changedAt: -1,
     edits: { a: [5], b: [] },
     days: { x: {}, 5: { ok: 'a' } },
   };

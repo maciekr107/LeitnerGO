@@ -28,7 +28,9 @@
       ],
       "expo-sqlite",
       "expo-font",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-web-browser",
+      ["expo-notifications", { "color": "#0A5AA8", "enableRemoteNotifications": false }]
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true }
   }

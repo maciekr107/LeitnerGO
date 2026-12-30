@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { PackTile } from '@/components/pack-tile';
 import { TabPage } from '@/components/page';
 import { Txt } from '@/components/ui';
-import { missingToPass, packCount, packStats } from '@/lib/leitner';
+import { missingToPass, packCount, packStats, TRIAL_SIZE } from '@/lib/leitner';
 import { useApp } from '@/store/app-store';
 
 const GAP = 18;
@@ -17,8 +17,9 @@ export default function Packs() {
   return (
     <TabPage title="Pakiety">
       <Txt soft style={styles.lead}>
-        Każde pudełko to 500 słów, od najczęstszych do coraz rzadszych. Następne otworzy się, gdy{' '}
-        {state.settings.passPercent}% słów z poprzedniego dojdzie do przegródki 5.
+        Każde pudełko to 500 słów, od najczęstszych do coraz rzadszych. Najlepiej iść po kolei: następne otworzy się, gdy{' '}
+        {state.settings.passPercent}% słów z poprzedniego dojdzie do przegródki 5. Jeśli znasz już te słowa, stuknij dalszy pakiet
+        i przeskocz do niego testem z {TRIAL_SIZE} słów.
       </Txt>
       <View style={styles.grid} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         {width > 0 &&
@@ -31,7 +32,7 @@ export default function Packs() {
                 key={pack}
                 pack={pack}
                 stats={stats}
-                state={pack > state.unlocked ? 'locked' : done ? 'done' : 'open'}
+                state={pack > state.unlocked ? 'locked' : done ? 'done' : state.skipped.includes(pack) ? 'skipped' : 'open'}
                 width={tile}
               />
             );

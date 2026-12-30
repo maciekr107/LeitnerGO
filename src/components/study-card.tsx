@@ -27,6 +27,8 @@ type Props = {
   fresh: boolean;
   /** Pytanie powtórzone po pomyłce: ćwiczenie, które nie rusza fiszki. */
   again: boolean;
+  /** Napis nad pytaniem zamiast informacji, skąd jest fiszka. */
+  label?: string;
   result: Result | null;
   note: string | null;
   input: ComponentProps<typeof TextInput>;
@@ -35,7 +37,7 @@ type Props = {
 /** Enter nie zabiera fokusu z pola; react-native-web zna tylko starszą nazwę tej opcji. */
 const KEEP_FOCUS: object = Platform.OS === 'web' ? { blurOnSubmit: false } : { submitBehavior: 'submit' };
 
-export function StudyCard({ word, mode, box, fresh, again, result, note, input }: Props) {
+export function StudyCard({ word, mode, box, fresh, again, label, result, note, input }: Props) {
   const t = useTheme();
   const accent = useApp().state.settings.accent;
   const meaning = word.pl.join(', ');
@@ -48,7 +50,7 @@ export function StudyCard({ word, mode, box, fresh, again, result, note, input }
       <View style={styles.body}>
         <Animated.View key={`${word.en}${again}`} entering={FadeIn.duration(180)} style={styles.prompt}>
           <Txt kind="small" color={t.paperSoft}>
-            {again ? 'Jeszcze raz to samo słowo' : fresh ? 'Nowa fiszka' : `Z przegródki ${box}`}
+            {label ? label : again ? 'Jeszcze raz to samo słowo' : fresh ? 'Nowa fiszka' : `Z przegródki ${box}`}
           </Txt>
           {mode === 'listen' && !result ? (
             <Listen word={word} />

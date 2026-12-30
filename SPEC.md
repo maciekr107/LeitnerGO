@@ -7,7 +7,9 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych, na
 ## Wymagania
 
 - React Native, jeden kod na Androida i iOS. Przeglądarka służy do podglądu.
-- 10 000 słów w 20 pakietach po 500, według częstości. Następny pakiet otwiera się po zaliczeniu poprzedniego.
+- 10 000 słów w 20 pakietach po 500, według częstości. Zalecana kolejność: następny pakiet otwiera się po zaliczeniu poprzedniego. Kto zna słowa, przeskakuje dalej testem.
+- Przy pierwszym uruchomieniu pytanie, ile minut dziennie na naukę i ile razy przypominać. Porcja dopasowuje się do tego czasu.
+- Nieobowiązkowe logowanie (kod z maila albo Google), żeby postęp nie przepadł i wrócił na innym telefonie.
 - Pudełko z pięcioma przegródkami widać tak, jakby stało na stole: ile fiszek jest w której i ile z nich na dziś.
 - Odpowiedź się wpisuje. Każde słowo można odsłuchać, także wolniej, i zobaczyć jego zapis fonetyczny.
 - Statystyki nauki. Aplikacja ma być naprawdę ładna.
@@ -27,14 +29,13 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych, na
 
 ## Decyzje
 
-1. **Bez skrótu do przegródki 5.** Wersja 0.1 miała przycisk „Znam, sprawdź mnie”, który przenosił słowo od razu do piątej. To było niezgodne z metodą.
-2. **Dzienna porcja nowych: 20** (do zmiany 0–100). Nietknięte nowe z poprzednich dni wliczają się do porcji.
-3. **Pakiet zaliczony:** 90% słów w przegródce 5 lub nauczonych (do zmiany 70–100%). Otwarty pakiet się nie zamyka.
-4. **Nieznane nowe słowo to nie pomyłka** w statystykach.
-5. **Nie są pomyłką:** synonim (large zamiast big), słowo o tym samym brzmieniu przy pisaniu ze słuchu, brak „się”, brak polskich znaków, pisownia brytyjska. „Zalicz mimo to” ratuje, gdy w bazie brakuje tłumaczenia.
-6. **Baza słów:** odmiany to jedno hasło. Około 2500 tłumaczeń wpisano ręcznie; przejrzano wszystkie, których słownik nie potwierdzał w drugą stronę. Resztę wybiera skrypt i zdarzają się w niej błędy; w aplikacji można je poprawić.
-7. **SQLite bez ORM-a:** synchroniczne API, z którego korzysta Drizzle, ma na webie limit 1 MB na wynik zapytania.
-8. **Wymowa z głosów systemu:** działa bez sieci i kluczy.
+Pełne uzasadnienia: [docs/DECYZJE.md](docs/DECYZJE.md). Najważniejsze:
+
+- Fiszka nie przeskakuje przegródek; przeskoczyć można tylko cały pakiet, testem 5 na 5, z jedną próbą na godzinę.
+- Uczeń wybiera czas, a aplikacja dobiera do niego nowe słowa; powtórki mają pierwszeństwo.
+- Konto jest nieobowiązkowe. Postęp leży na urządzeniu, konto jest jego kopią i łącznikiem między telefonami.
+- Synonim, brytyjska pisownia i brak polskich znaków nie są pomyłką.
+- SQLite bez ORM-a, wymowa z głosów systemu.
 
 ## Wygląd
 
@@ -46,16 +47,19 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych, na
 
 ## Architektura
 
-- `src/lib`: czyste reguły z testami: `leitner.ts` (przegródki, pakiety, dzienna porcja), `answers.ts` (sprawdzanie odpowiedzi), `box.ts` (geometria wspólna z rendererem), `backup.ts`.
-- `src/store`: stan aplikacji i zapis do SQLite, tylko zmienione wiersze.
+- `src/lib`: czyste reguły z testami: `leitner.ts` (przegródki, pakiety, dzienna porcja), `answers.ts` (sprawdzanie odpowiedzi), `box.ts` (geometria wspólna z rendererem), `backup.ts`, `reminders.ts` (plan przypomnień), `sync.ts` (łączenie postępu z kontem). Dostęp do urządzenia i sieci: `notify.ts`, `speech.ts`, `supabase.ts`.
+- `src/store`: `app-store.tsx` (stan i zapis do SQLite, tylko zmienione wiersze), `account.tsx` (logowanie i synchronizacja).
+- `supabase/migrations`: tabela `progress` z regułami dostępu.
 - `src/app`: ekrany (Expo Router). `src/components`: pudełko, fiszka, lot fiszki, listy.
 - `tools`: budowa bazy słów i renderer grafik.
 
 ## Bezpieczeństwo
 
-Dane tylko na urządzeniu, bez kont, sieci i sekretów. Wczytywana kopia jest sprawdzana pole po polu. Zapytania SQL z parametrami. `npm audit`: 3 zgłoszenia o średniej wadze w narzędziach deweloperskich Expo, nie trafiają do aplikacji.
+Bez konta dane są tylko na urządzeniu. Z kontem na serwer trafia adres e-mail i postęp nauki. Każdy czyta i zmienia wyłącznie swój wiersz: pilnują tego RLS i uprawnienia w bazie, a wielkość wiersza jest ograniczona do 2 MB. Klucz Supabase w kodzie jest publiczny z założenia; sekretów w aplikacji nie ma (hasło SMTP i sekret Google leżą tylko w panelu Supabase). Logowanie Google używa PKCE. Sesja leży w piaskownicy aplikacji, bez dodatkowego szyfrowania. Kopia z pliku i dane z konta są sprawdzane pole po polu. Zapytania SQL z parametrami. `npm audit`: 3 zgłoszenia o średniej wadze w narzędziach deweloperskich Expo, nie trafiają do aplikacji.
 
 ## Otwarte
 
 - Sprawdzenie na prawdziwym telefonie: klawiatura, pasek kart, dźwięk, płynność lotu fiszki.
-- Publikacja w sklepach: identyfikatory aplikacji, EAS Build, polityka prywatności, `/security-review`.
+- Przypomnienia na prawdziwym telefonie: zgoda, godziny, cisza po skończonej nauce.
+- Włączenie poczty i Google w panelu Supabase: [docs/KONTA.md](docs/KONTA.md).
+- Publikacja w sklepach: identyfikatory aplikacji, EAS Build, polityka prywatności, `/security-review`, usuwanie konta z aplikacji (wymagają go App Store i Google Play), na iOS także logowanie przez Apple obok Google, CAPTCHA przy wysyłaniu kodów.

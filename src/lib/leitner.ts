@@ -10,6 +10,13 @@ export const LEARNED = 6;
 export const INTERVALS = [0, 1, 2, 4, 7, 14] as const;
 /** Ile innych fiszek dzieli pomyłkę od ponownego pytania w tej samej nauce. */
 export const REPEAT_GAP = 4;
+/** Test przeskoku: tyle słów z rzędu bez pomyłki otwiera dalszy pakiet. */
+export const TRIAL_SIZE = 5;
+/** Tyle milisekund czeka się na następną próbę po nieudanym albo przerwanym teście. */
+export const TRIAL_WAIT = 36e5;
+/** Szacowany czas jednej fiszki; nowa pokazuje się tego samego dnia zwykle dwa razy. */
+export const CARD_SECONDS = 8;
+const NEW_SHOWS = 2;
 
 export type Mode = 'pl-en' | 'listen' | 'en-pl';
 export type Accent = 'en-GB' | 'en-US';
@@ -19,6 +26,10 @@ export type Settings = {
   accent: Accent;
   passPercent: number;
   autoplay: boolean;
+  /** Ile minut dziennie na naukę; 0, dopóki nikt nie wybrał. */
+  minutes: number;
+  /** Ile przypomnień dziennie. */
+  reminders: number;
 };
 /** box: 1-5 albo LEARNED. seen: czy fiszka była już choć raz pokazana. */
 export type Card = { box: number; due: number; seen: boolean; ok: number; bad: number };
@@ -31,8 +42,18 @@ export type State = {
   /** Ile nowych fiszek przypada na dany dzień; pilnuje dziennego limitu. */
   dealt: { day: number; count: number };
   unlocked: number;
+  /** Pakiety pominięte testem: nie dają nowych słów. */
+  skipped: number[];
+  /** Kiedy zaczął się ostatni niezaliczony test przeskoku (ms); 0, gdy nic nie blokuje. */
+  trial: number;
   edits: Record<string, string[]>;
+  /** Ostatnia zmiana ustawień lub tłumaczeń (ms); rozstrzyga przy łączeniu dwóch urządzeń. */
+  changedAt: number;
+  /** Konto, na którym zapisuje się postęp; null bez logowania. Nie trafia do kopii ani na konto. */
+  link: Link | null;
 };
+/** rev: ostatni zapis na koncie, który to urządzenie zna. dirty: od tamtej pory coś się tu zmieniło. */
+export type Link = { user: string; email: string; rev: number; dirty: boolean };
 export type HasEn = { en: string };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -41,6 +62,8 @@ export const DEFAULT_SETTINGS: Settings = {
   accent: 'en-GB',
   passPercent: 90,
   autoplay: true,
+  minutes: 0,
+  reminders: 0,
 };
 
 export function emptyState(): State {
@@ -50,7 +73,11 @@ export function emptyState(): State {
     days: {},
     dealt: { day: 0, count: 0 },
     unlocked: 1,
+    skipped: [],
+    trial: 0,
     edits: {},
+    changedAt: 0,
+    link: null,
   };
 }
 
@@ -119,7 +146,79 @@ export function unlockedPack(words: readonly HasEn[], state: State): number {
   return pack;
 }
 
+// --- przeskok do dalszego pakietu ---
+
+/** Ile milisekund zostało do następnej próby; 0, gdy można zacząć od razu. */
+export function trialWait(trial: number, now: number): number {
+  const left = trial + TRIAL_WAIT - now;
+  // Początek testu w przyszłości oznacza cofnięty zegar: nie blokujemy na nie wiadomo ile.
+  return left > 0 && left <= TRIAL_WAIT ? left : 0;
+}
+
+/** Losuje słowa do testu: z ostatniego pakietu przed tym, do którego ktoś chce przeskoczyć. */
+export function trialWords<W extends HasEn>(words: readonly W[], pack: number, random = Math.random): W[] {
+  const pool = packWords(words, pack - 1);
+  const out: W[] = [];
+  while (out.length < TRIAL_SIZE && pool.length) {
+    out.push(...pool.splice(Math.floor(random() * pool.length), 1));
+  }
+  return out;
+}
+
+/** Otwiera pakiet po zaliczonym teście. Fiszki, które są już w nauce, zostają w swoich przegródkach. */
+export function skipTo(words: readonly HasEn[], state: State, pack: number, today: number): State {
+  const skipped = [...state.skipped];
+  for (let p = state.unlocked; p < pack; p++) if (!skipped.includes(p)) skipped.push(p);
+  const next = { ...state, skipped, trial: 0, unlocked: Math.max(state.unlocked, pack) };
+  return dealNew(words, withdrawSkipped(words, next), today);
+}
+
+/** Zabiera z pudełka nietknięte nowe fiszki; w ich miejsce dealNew może dać inne. */
+function withdraw(state: State, picked: (en: string) => boolean): State {
+  const kept = Object.entries(state.cards).filter(([en, c]) => c.seen || !picked(en));
+  const gone = Object.keys(state.cards).length - kept.length;
+  if (!gone) return state;
+  const dealt = { ...state.dealt, count: Math.max(0, state.dealt.count - gone) };
+  return { ...state, cards: Object.fromEntries(kept), dealt };
+}
+
+export function withdrawSkipped(words: readonly HasEn[], state: State): State {
+  if (!state.skipped.length) return state;
+  const out = new Set(state.skipped.flatMap((p) => packWords(words, p).map((w) => w.en)));
+  return withdraw(state, (en) => out.has(en));
+}
+
 // --- dzienna porcja ---
+
+/** Nowy uczeń: nic jeszcze nie odpowiedział i nie wybrał, ile czasu ma na naukę. */
+export const isNewcomer = (state: State): boolean =>
+  state.settings.minutes === 0 && Object.values(state.cards).every((c) => !c.seen);
+
+/** Ustala czas nauki i od razu dopasowuje do niego dzisiejszą porcję. */
+export function setMinutes(words: readonly HasEn[], state: State, minutes: number, today: number): State {
+  const settings = { ...state.settings, minutes, newPerDay: minutes };
+  return dealNew(words, withdraw({ ...state, settings }, () => true), today);
+}
+
+/**
+ * Ile nowych fiszek zmieści się dziś w wybranym czasie. Powtórki mają pierwszeństwo, więc na początku
+ * nowych jest dużo, a gdy powtórek przybywa, nowych ubywa.
+ */
+export function newLimit(state: State, today: number): number {
+  const { minutes, newPerDay } = state.settings;
+  if (!minutes) return newPerDay;
+  let waiting = 0;
+  let reviews = 0;
+  for (const c of Object.values(state.cards)) {
+    if (!c.seen) waiting++;
+    else if (isDue(c, today)) reviews++;
+  }
+  // Do powtórek na dziś wliczają się też te już zrobione, żeby porcja nie rosła w ciągu dnia.
+  const day = state.days[today];
+  if (day) reviews += Math.max(0, day.ok + day.bad + day.fresh - (state.dealt.count - waiting));
+  const room = (minutes * 60) / CARD_SECONDS - reviews;
+  return Math.min(newPerDay, Math.max(0, Math.floor(room / NEW_SHOWS)));
+}
 
 /**
  * Dokłada do przegródki 1 dzisiejszą porcję nowych fiszek, od najczęstszych słów.
@@ -131,11 +230,12 @@ export function dealNew(words: readonly HasEn[], state: State, today: number): S
     const waiting = Object.values(state.cards).filter((c) => !c.seen).length;
     dealt = { day: today, count: waiting };
   }
-  const room = state.settings.newPerDay - dealt.count;
+  const room = newLimit({ ...state, dealt }, today) - dealt.count;
   const fresh: string[] = [];
-  if (room > 0) {
-    for (const w of words.slice(0, state.unlocked * PACK_SIZE)) {
-      if (fresh.length === room) break;
+  for (let pack = 1; pack <= state.unlocked && fresh.length < room; pack++) {
+    if (state.skipped.includes(pack)) continue;
+    for (const w of packWords(words, pack)) {
+      if (fresh.length >= room) break;
       if (!state.cards[w.en]) fresh.push(w.en);
     }
   }

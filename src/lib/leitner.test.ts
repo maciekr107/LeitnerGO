@@ -156,3 +156,76 @@ test('liczniki przegródek i najbliższa powtórka', () => {
   assert.equal(L.nextReviewIn({ b: card(2, 8) }, 5), 3);
   assert.equal(L.nextReviewIn({ c: card(L.LEARNED) }, 5), null);
 });
+
+test('po teście otwiera się wybrany pakiet, a nowe słowa przychodzą już z niego', () => {
+  const words = many(2000);
+  let s = L.dealNew(words, L.emptyState(), 1);
+  s = L.answer(words, s, 'w0', true, 1);
+  s = L.skipTo(words, { ...s, trial: 5 }, 3, 1);
+  assert.deepEqual([s.unlocked, s.skipped, s.trial], [3, [1, 2], 0]);
+  // Rozpoczęta fiszka zostaje, 19 nietkniętych ustępuje miejsca słowom z pakietu 3.
+  assert.equal(s.cards.w0.box, 2);
+  assert.equal(s.cards.w1, undefined);
+  assert.equal(Object.keys(s.cards).length, 20);
+  assert.ok(s.cards.w1000 && s.cards.w1018 && !s.cards.w1019);
+  // Powrót do pominiętego pakietu.
+  s = L.dealNew(words, { ...s, skipped: [2] }, 2);
+  s = L.dealNew(words, { ...s, settings: { ...s.settings, newPerDay: 25 } }, 2);
+  assert.ok(s.cards.w1);
+});
+
+test('przeskok nie pomija pakietów, które są już za uczniem', () => {
+  const s = L.skipTo(many(2500), { ...L.emptyState(), unlocked: 3 }, 5, 1);
+  assert.deepEqual(s.skipped, [3, 4]);
+});
+
+test('słowa do testu są różne i pochodzą z pakietu tuż przed wybranym', () => {
+  const words = many(1500);
+  for (const r of [0, 0.5, 0.999]) {
+    const nrs = L.trialWords(words, 3, () => r).map((w) => Number(w.en.slice(1)));
+    assert.equal(new Set(nrs).size, L.TRIAL_SIZE);
+    assert.ok(nrs.every((n) => n >= 500 && n < 1000));
+  }
+});
+
+test('nieudany test blokuje następny na godzinę, a cofnięty zegar nie blokuje na dłużej', () => {
+  assert.equal(L.trialWait(0, 1e12), 0);
+  assert.equal(L.trialWait(1e12, 1e12), 36e5);
+  assert.equal(L.trialWait(1e12, 1e12 + 36e5 - 1), 1);
+  assert.equal(L.trialWait(1e12, 1e12 + 36e5), 0);
+  assert.equal(L.trialWait(1e12, 1e12 - 5), 0);
+});
+
+test('wybór czasu dopasowuje porcję od razu, także w dół', () => {
+  const words = many(1000);
+  let s = L.dealNew(words, L.emptyState(), 1);
+  assert.ok(L.isNewcomer(s));
+  s = L.setMinutes(words, s, 5, 1);
+  assert.equal(Object.keys(s.cards).length, 5);
+  assert.ok(!L.isNewcomer(s));
+  s = L.setMinutes(words, L.answer(words, s, 'w0', true, 1), 15, 1);
+  assert.equal(Object.keys(s.cards).length, 15);
+});
+
+for (const minutes of [5, 10, 30]) {
+  test(`nauka mieści się w wybranych ${minutes} minutach, a porcja nie rośnie w ciągu dnia`, () => {
+    let seed = 11;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const words = many(1500);
+    let s = L.setMinutes(words, { ...L.emptyState(), unlocked: 3 }, minutes, 1);
+    for (let day = 1; day <= 200; day++) {
+      s = L.dealNew(words, s, day);
+      const queue = L.todayQueue(words, s, day);
+      const fresh = queue.filter((w) => !s.cards[w.en].seen).length;
+      const time = (queue.length + fresh) * L.CARD_SECONDS;
+      assert.ok(time <= minutes * 60 * 1.35, `dzień ${day}: ${time} s z ${minutes * 60}`);
+      queue.forEach((w, i) => {
+        s = L.answer(words, s, w.en, random() < 0.85, day);
+        // Co kilka fiszek wystarczy: dokładanie w połowie nauki pokazałoby się tak samo.
+        if (i % 10 === 0 || i === queue.length - 1) assert.equal(L.dealNew(words, s, day), s);
+      });
+    }
+    const learned = Object.values(s.cards).filter((c) => c.box === L.LEARNED).length;
+    assert.ok(learned > minutes * 40, `${learned}`);
+  });
+}

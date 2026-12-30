@@ -50,6 +50,7 @@ const ICONS = {
   packs: icon('square.grid.2x2.fill', 'grid_view'),
   search: icon('magnifyingglass', 'search'),
   settings: icon('gearshape.fill', 'settings'),
+  skip: icon('forward.end.fill', 'skip_next'),
   slow: icon('tortoise.fill', 'slow_motion_video'),
   sound: icon('speaker.wave.2.fill', 'volume_up'),
   stats: icon('chart.bar.fill', 'bar_chart'),

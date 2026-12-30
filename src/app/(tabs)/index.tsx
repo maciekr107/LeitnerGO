@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,7 +7,7 @@ import { BoxStage } from '@/components/box-stage';
 import { Rules } from '@/components/rules';
 import { Button, Icon, IconButton, Txt } from '@/components/ui';
 import { useTheme, WIDE } from '@/constants/theme';
-import { boxCounts, missingToPass, nextReviewIn, packStats, streak, todayQueue } from '@/lib/leitner';
+import { boxCounts, isNewcomer, missingToPass, nextReviewIn, packStats, streak, todayQueue } from '@/lib/leitner';
 import { cardsN, daysN, inDays, num, plural } from '@/lib/text';
 import { useApp } from '@/store/app-store';
 
@@ -16,6 +16,8 @@ export default function Home() {
   const t = useTheme();
   const { width } = useWindowDimensions();
   const wide = width >= WIDE;
+
+  if (isNewcomer(state)) return <Redirect href="/start" />;
 
   const queue = todayQueue(words, state, today);
   const fresh = queue.filter((w) => !state.cards[w.en].seen).length;

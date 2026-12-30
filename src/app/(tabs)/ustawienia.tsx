@@ -1,14 +1,20 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, Switch, View } from 'react-native';
 
-import { TabPage } from '@/components/page';
+import { Choice, Group, Option } from '@/components/form';
 import { useNotice } from '@/components/notice';
-import { Button, Icon, Txt } from '@/components/ui';
+import { TabPage } from '@/components/page';
+import { PlanFields } from '@/components/plan-fields';
+import { Button, Txt } from '@/components/ui';
 import { RADIUS, useTheme } from '@/constants/theme';
 import { parseBackup, serialize } from '@/lib/backup';
 import { pickBackup, saveBackup } from '@/lib/backup-file';
 import type { Accent, Mode, State } from '@/lib/leitner';
+import { askToRemind } from '@/lib/notify';
+import { supabase } from '@/lib/supabase';
 import { cardsN } from '@/lib/text';
+import { useAccount } from '@/store/account';
 import { useApp } from '@/store/app-store';
 
 const MODES: { value: Mode; label: string; help: string }[] = [
@@ -18,12 +24,19 @@ const MODES: { value: Mode; label: string; help: string }[] = [
 ];
 
 export default function SettingsScreen() {
-  const { state, changeSettings, restore } = useApp();
+  const { state, changeSettings, changeMinutes, restore } = useApp();
+  const { user } = useAccount();
   const t = useTheme();
   const notice = useNotice();
   const [pending, setPending] = useState<State | null>(null);
   const s = state.settings;
 
+  async function remind(reminders: number) {
+    if (reminders > 0 && !(await askToRemind().catch(() => false))) {
+      notice('Powiadomienia są wyłączone. Włączysz je w ustawieniach telefonu.');
+    }
+    changeSettings({ reminders });
+  }
   async function save() {
     try {
       await saveBackup(`leitnergo-${new Date().toLocaleDateString('sv')}.json`, serialize(state));
@@ -42,30 +55,36 @@ export default function SettingsScreen() {
 
   return (
     <TabPage title="Ustawienia">
+      {supabase && (
+        <Group
+          title="Konto"
+          help={
+            user
+              ? `Postęp zapisuje się na koncie ${user.email}.`
+              : 'Nieobowiązkowe. Z kontem postęp wróci po zmianie telefonu.'
+          }>
+          <View style={styles.row}>
+            <Button kind="plain" label={user ? 'Zarządzaj kontem' : 'Zaloguj się'} onPress={() => router.push('/konto')} />
+          </View>
+        </Group>
+      )}
+
       <Group title="Sposób odpowiadania">
-        {MODES.map((m) => {
-          const on = s.mode === m.value;
-          return (
-            <Pressable
-              key={m.value}
-              role="radio"
-              aria-checked={on}
-              onPress={() => changeSettings({ mode: m.value })}
-              style={[styles.option, { backgroundColor: t.sheet, borderColor: on ? t.accent : 'transparent' }]}>
-              <View style={styles.flex}>
-                <Txt kind="strong">{m.label}</Txt>
-                <Txt kind="small" soft>
-                  {m.help}
-                </Txt>
-              </View>
-              {on && <Icon name="check" color={t.accent} />}
-            </Pressable>
-          );
-        })}
+        {MODES.map((m) => (
+          <Option key={m.value} label={m.label} help={m.help} on={s.mode === m.value} onPress={() => changeSettings({ mode: m.value })} />
+        ))}
       </Group>
 
-      <Group title="Nowe słowa dziennie" help="Tyle nowych fiszek wpada codziennie do przegródki 1. Zero oznacza same powtórki.">
-        <Choice options={[0, 5, 10, 20, 30, 50, 100]} value={s.newPerDay} label={String} onChange={(newPerDay) => changeSettings({ newPerDay })} />
+      <PlanFields minutes={s.minutes} reminders={s.reminders} onMinutes={changeMinutes} onReminders={remind} />
+
+      <Group
+        title="Nowe słowa dziennie"
+        help={
+          s.minutes
+            ? 'Najwyżej tyle nowych fiszek wpada codziennie do przegródki 1, o ile zmieszczą się w wybranym czasie. Zero oznacza same powtórki.'
+            : 'Tyle nowych fiszek wpada codziennie do przegródki 1. Zero oznacza same powtórki.'
+        }>
+        <Choice options={[0, 5, 10, 15, 20, 30, 50, 100]} value={s.newPerDay} label={String} onChange={(newPerDay) => changeSettings({ newPerDay })} />
       </Group>
 
       <Group title="Kiedy pakiet jest zaliczony" help="Tyle słów z pakietu musi dojść do przegródki 5, żeby otworzył się następny.">
@@ -92,7 +111,7 @@ export default function SettingsScreen() {
         </View>
       </Group>
 
-      <Group title="Kopia postępu" help="Postęp jest zapisany tylko na tym urządzeniu. Kopia przyda się przy zmianie telefonu.">
+      <Group title="Kopia postępu" help={user ? 'Dodatkowa kopia w pliku, poza kontem.' : 'Bez konta postęp jest tylko na tym urządzeniu. Kopia przyda się przy zmianie telefonu.'}>
         {pending ? (
           <View style={[styles.confirm, { backgroundColor: t.sheet }]}>
             <Txt>
@@ -102,7 +121,7 @@ export default function SettingsScreen() {
               <Button
                 label="Zastąp postęp"
                 onPress={() => {
-                  restore(pending);
+                  restore((s) => ({ ...pending, link: s.link }));
                   setPending(null);
                   notice('Kopia wczytana.');
                 }}
@@ -128,56 +147,8 @@ export default function SettingsScreen() {
   );
 }
 
-function Group({ title, help, children }: React.PropsWithChildren<{ title: string; help?: string }>) {
-  return (
-    <View style={styles.group}>
-      <Txt kind="heading" role="heading">
-        {title}
-      </Txt>
-      {help && (
-        <Txt kind="small" soft style={styles.help}>
-          {help}
-        </Txt>
-      )}
-      {children}
-    </View>
-  );
-}
-
-type ChoiceProps<T> = { options: T[]; value: T; label: (x: T) => string; onChange: (x: T) => void };
-function Choice<T extends string | number>({ options, value, label, onChange }: ChoiceProps<T>) {
-  const t = useTheme();
-  return (
-    <View role="radiogroup" style={styles.choice}>
-      {options.map((x) => {
-        const on = x === value;
-        return (
-          <Pressable
-            key={x}
-            role="radio"
-            aria-checked={on}
-            onPress={() => onChange(x)}
-            style={[styles.chip, { backgroundColor: on ? t.accent : t.sheet }]}>
-            <Txt kind="strong" color={on ? t.onAccent : t.ink}>
-              {label(x)}
-            </Txt>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  group: { gap: 10, marginTop: 18, maxWidth: 560 },
-  help: { marginTop: -4 },
-  option: {
-    flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: RADIUS.control, borderWidth: 2,
-    paddingHorizontal: 16, paddingVertical: 12,
-  },
-  choice: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minWidth: 52, minHeight: 48, paddingHorizontal: 15, borderRadius: RADIUS.control, alignItems: 'center', justifyContent: 'center' },
   switch: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   confirm: { borderRadius: RADIUS.control, padding: 16, gap: 14 },

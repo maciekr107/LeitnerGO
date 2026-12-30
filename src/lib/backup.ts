@@ -4,7 +4,7 @@ import { emptyState, LEARNED, type State } from './leitner.ts';
 
 const FORMAT = 'leitnergo-2';
 
-export const serialize = (state: State): string => JSON.stringify({ format: FORMAT, ...state });
+export const serialize = (state: State): string => JSON.stringify({ format: FORMAT, ...state, link: undefined });
 
 const isInt = (n: unknown, min: number, max: number): n is number =>
   Number.isInteger(n) && (n as number) >= min && (n as number) <= max;
@@ -30,7 +30,14 @@ export function parseBackup(text: string): State {
   if (s.accent === 'en-GB' || s.accent === 'en-US') out.settings.accent = s.accent;
   if (isInt(s.passPercent, 50, 100)) out.settings.passPercent = s.passPercent;
   if (typeof s.autoplay === 'boolean') out.settings.autoplay = s.autoplay;
+  if (isInt(s.minutes, 0, 240)) out.settings.minutes = s.minutes;
+  if (isInt(s.reminders, 0, 4)) out.settings.reminders = s.reminders;
   if (isInt(data.unlocked, 1, 1000)) out.unlocked = data.unlocked;
+  if (Array.isArray(data.skipped)) {
+    out.skipped = [...new Set(data.skipped.filter((p): p is number => isInt(p, 1, 1000)))];
+  }
+  if (isInt(data.trial, 0, 1e14)) out.trial = data.trial;
+  if (isInt(data.changedAt, 0, 1e14)) out.changedAt = data.changedAt;
   if (isObject(data.dealt) && isInt(data.dealt.day, 0, 1e6) && isInt(data.dealt.count, 0, 1e5)) {
     out.dealt = { day: data.dealt.day, count: data.dealt.count };
   }

@@ -1,0 +1,29 @@
+# Konta: co trzeba ustawić w panelu Supabase
+
+Aplikacja działa bez tego, tylko bez logowania. Wszystko robi się raz.
+
+## 1. Poczta z kodem
+
+Wbudowana poczta Supabase wysyła wyłącznie na adresy członków zespołu, kilka maili na godzinę, a w nowym darmowym projekcie nie pozwala zmienić treści maila. Dlatego potrzebny jest własny serwer SMTP, na przykład Brevo albo Resend.
+
+1. Załóż konto u dostawcy poczty, potwierdź adres albo domenę nadawcy i skopiuj dane SMTP.
+2. Supabase → Authentication → Emails → SMTP Settings: włącz własny SMTP i wklej dane.
+3. Authentication → Emails → Templates: w szablonach **Magic link or OTP** i **Confirm sign up** ustaw temat `Hasło do LeitnerGO: {{ .Token }}` i treść:
+
+   ```html
+   <p>Twoje jednorazowe hasło do LeitnerGO:</p>
+   <h2>{{ .Token }}</h2>
+   <p>Jeśli to nie Ty, zignoruj tę wiadomość.</p>
+   ```
+
+   Oba są potrzebne: nowa osoba dostaje drugi, powracająca pierwszy.
+
+## 2. Google
+
+1. [Google Cloud Console](https://console.cloud.google.com/auth/clients) → nowy klient OAuth typu **Web application**. Jako Authorized redirect URI wpisz `https://<projekt>.supabase.co/auth/v1/callback`.
+2. Supabase → Authentication → Sign In / Providers → Google: włącz i wklej Client ID oraz Client Secret. Przycisk w aplikacji pojawi się sam.
+3. Authentication → URL Configuration → Redirect URLs: dodaj `leitnergo://**`, a na czas testów także `exp://**` (Expo Go) i `http://localhost:8081/**` (przeglądarka). Dwa ostatnie usuń przed publikacją.
+
+## Sprawdzenie
+
+Ustawienia → Zaloguj się. Zrób kilka fiszek, wyloguj się i zaloguj ponownie: postęp ma wrócić.

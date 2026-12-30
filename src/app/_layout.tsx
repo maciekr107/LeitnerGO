@@ -11,6 +11,7 @@ import '@/global.css';
 import { NoticeProvider } from '@/components/notice';
 import { Txt } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
+import { AccountProvider } from '@/store/account';
 import { AppProvider } from '@/store/app-store';
 
 SplashScreen.preventAutoHideAsync();
@@ -37,11 +38,15 @@ export default function RootLayout() {
       <View style={{ flex: 1, backgroundColor: t.table }}>
         <AppProvider onReady={onReady} failure={(message) => <Failure message={message} />}>
           <NoticeProvider>
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.table } }}>
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="nauka" options={{ animation: 'fade', gestureEnabled: false }} />
-              <Stack.Screen name="slowo/[en]" options={sheet} />
-            </Stack>
+            <AccountProvider>
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.table } }}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="nauka" options={{ animation: 'fade', gestureEnabled: false }} />
+                <Stack.Screen name="start" options={{ animation: 'fade', gestureEnabled: false }} />
+                <Stack.Screen name="test/[id]" options={{ animation: 'fade', gestureEnabled: false }} />
+                <Stack.Screen name="slowo/[en]" options={sheet} />
+              </Stack>
+            </AccountProvider>
           </NoticeProvider>
         </AppProvider>
         <StatusBar style="auto" />

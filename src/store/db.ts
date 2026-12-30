@@ -7,6 +7,8 @@ import { type Card, type Day, DEFAULT_SETTINGS, emptyState, type State } from '@
 
 const VERSION = 1;
 const CHUNK = 200;
+/** Pola stanu, które leżą w tabeli meta, każde jako JSON. */
+const META = ['settings', 'dealt', 'unlocked', 'skipped', 'trial', 'changedAt', 'link'] as const;
 
 export async function openDb(): Promise<SQLiteDatabase> {
   const db = await openDatabaseAsync('leitnergo.db');
@@ -50,8 +52,7 @@ export async function loadState(db: SQLiteDatabase): Promise<State> {
   }
   for (const r of await db.getAllAsync<{ key: string; value: string }>('SELECT * FROM meta')) {
     if (r.key === 'settings') state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(r.value) };
-    if (r.key === 'dealt') state.dealt = JSON.parse(r.value);
-    if (r.key === 'unlocked') state.unlocked = JSON.parse(r.value);
+    else if (META.some((k) => k === r.key)) Object.assign(state, { [r.key]: JSON.parse(r.value) });
   }
   return state;
 }
@@ -81,7 +82,7 @@ export async function saveChanges(db: SQLiteDatabase, prev: State, next: State):
   const cards = changes<Card>(prev.cards, next.cards);
   const days = changes<Day>(prev.days, next.days);
   const edits = changes<string[]>(prev.edits, next.edits);
-  const meta = (['settings', 'dealt', 'unlocked'] as const).filter((k) => prev[k] !== next[k]);
+  const meta = META.filter((k) => prev[k] !== next[k]);
   await db.withTransactionAsync(async () => {
     for (const w of cards.del) await db.runAsync('DELETE FROM cards WHERE word = ?', w);
     for (const d of days.del) await db.runAsync('DELETE FROM days WHERE day = ?', Number(d));

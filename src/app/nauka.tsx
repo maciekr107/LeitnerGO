@@ -13,10 +13,9 @@ import { type Result, StudyCard } from '@/components/study-card';
 import { Summary, type Tally } from '@/components/summary';
 import { Button, IconButton, Txt } from '@/components/ui';
 import { LEARNED_COLOR, PAINT, WIDE } from '@/constants/theme';
-import { checkEnglish, checkPolish, indexByEnglish, nudge, type Nudge } from '@/lib/answers';
+import { checkEnglish, checkPolish, indexByEnglish, nudge } from '@/lib/answers';
 import { boxCounts, LEARNED, missingToPass, packStats, requeue, review, type State, todayQueue } from '@/lib/leitner';
-import { num, plural } from '@/lib/text';
-import type { Word } from '@/lib/words';
+import { nudgeText, num } from '@/lib/text';
 import { useApp } from '@/store/app-store';
 
 type Item = { en: string; again: boolean };
@@ -26,18 +25,6 @@ export default function Study() {
   const { state, today, words } = useApp();
   const [first] = useState<Item[]>(() => todayQueue(words, state, today).map((w) => ({ en: w.en, again: false })));
   return first.length ? <Session first={first} /> : <Redirect href="/" />;
-}
-
-function nudgeText(n: Nudge, word: Word): string {
-  const size = `${word.en.length} ${plural(word.en.length, 'literę', 'litery', 'liter')}`;
-  switch (n.kind) {
-    case 'synonym':
-      return `„${n.typed}” też pasuje, ale ta fiszka ma inne słowo: na „${word.en[0]}”, ${size}.`;
-    case 'homophone':
-      return `„${n.typed}” brzmi tak samo, ale tu chodzi o znaczenie: ${word.pl.join(', ')}.`;
-    case 'reflexive':
-      return n.add ? 'Prawie: dopisz „się”.' : 'Prawie: tu bez „się”.';
-  }
 }
 
 const buzz = (type: Haptics.NotificationFeedbackType) => {
