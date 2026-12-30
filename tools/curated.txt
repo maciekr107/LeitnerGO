@@ -1110,3 +1110,2031 @@ honourable > honorable
 colourful > colorful
 endeavour > endeavor
 litre > liter
+# --- słowa niepotwierdzone przez słownik polsko-angielski, przejrzane ręcznie ---
+improve = poprawić / ulepszyć
+amazing = niesamowity / zdumiewający
+various = różny / rozmaity
+definitely = zdecydowanie / na pewno
+stock = zapas / towar / akcja (giełdowa)
+pop = muzyka pop / napój gazowany / pęknąć
+finding = odkrycie / ustalenie
+pro = zawodowiec / za
+locate = zlokalizować / umiejscowić
+awesome = niesamowity / świetny
+fully = w pełni / całkowicie
+yard = podwórko / jard
+obtain = uzyskać / otrzymać
+approve = zatwierdzić / aprobować
+saving = oszczędność / oszczędzanie
+consist = składać się (z)
+jersey = koszulka sportowa / dżersej
+swear = przysięgać / przeklinać
+component = składnik / element
+seed = nasiono / ziarno
+highlight = podkreślić / najciekawszy moment
+odd = dziwny / nieparzysty
+attract = przyciągać
+essential = niezbędny / zasadniczy
+explore = badać / zwiedzać
+solo = solo / samodzielnie
+dedicate = poświęcić / zadedykować
+stretch = rozciągać / odcinek
+attach = dołączyć / przymocować
+bother = niepokoić / zawracać głowę
+spoke > speak
+largely = w dużej mierze / przeważnie
+deputy = zastępca
+appointment = umówione spotkanie / wizyta / mianowanie
+gear = sprzęt / bieg / koło zębate
+conclude = dojść do wniosku / zakończyć
+aside = na bok / na stronie
+rely = polegać (na)
+combat = walka / zwalczać
+string = sznurek / struna / ciąg
+manufacturer = producent / wytwórca
+relax = odpoczywać / odprężyć się
+sink = zlew / tonąć
+drag = ciągnąć / wlec
+slip = poślizgnąć się / kartka
+storage = przechowywanie / magazyn
+slide = ślizgać się / zjeżdżalnia / slajd
+retain = zachować / zatrzymać
+defined = określony / zdefiniowany
+hopefully = mam nadzieję / miejmy nadzieję
+latter = drugi (z dwóch) / ostatni
+upgrade = ulepszenie / modernizacja
+teen = nastolatek
+athlete = sportowiec / lekkoatleta
+arrange = zorganizować / ułożyć
+widely = szeroko / powszechnie
+boost = zwiększyć / wzmocnić / wzrost
+min = minuta (skrót)
+secondary = drugorzędny / średni (o szkole)
+bound = związany / zobowiązany / w drodze (do)
+crush = zmiażdżyć / zauroczenie
+-semi
+engaged = zaręczony / zajęty
+approval = zgoda / aprobata
+urge = nalegać / pragnienie
+-miller
+pant > pants
+pants = spodnie
+marry = poślubić / ożenić się / wyjść za mąż
+kit = zestaw / strój
+organized = zorganizowany
+jet = odrzutowiec / strumień
+twist = skręcić / zwrot akcji
+rid = uwolnić / pozbyć się (get rid of)
+incorporate = włączyć / uwzględnić
+riding > ride
+clip = spinacz / klips / fragment filmu
+bang = huk / walnąć
+vast = rozległy / ogromny
+uniform = mundur / jednolity
+regardless = niezależnie (od) / mimo wszystko
+snap = pstryknąć / trzasnąć / zatrzask
+mortgage = kredyt hipoteczny / hipoteka
+recognition = uznanie / rozpoznanie
+extent = zakres / stopień
+playoff = baraż
+alliance = sojusz / przymierze
+sue = pozwać
+recruit = rekrutować / rekrut
+freeze = zamarzać / zamrozić
+compound = związek (chemiczny) / złożony
+adapt = dostosować się / adaptować
+provision = zapewnienie / zaopatrzenie / postanowienie (umowy)
+ratio = stosunek / proporcja
+donate = podarować / przekazać (darowiznę)
+harbor = port / przystań
+venture = przedsięwzięcie / odważyć się
+holder = posiadacz / uchwyt
+lyric > lyrics
+lyrics = tekst piosenki / słowa piosenki
+stun = ogłuszyć / oszołomić
+newly = nowo / niedawno
+counsel = rada / adwokat
+venue = miejsce (wydarzenia)
+chill = chłód / wyluzować / schłodzić
+flip = przerzucić / odwrócić
+scary = straszny / przerażający
+sake = dobro (for the sake of)
+lifetime = całe życie / okres życia
+bend = zginać / zakręt
+residence = miejsce zamieszkania / rezydencja
+spare = zapasowy / oszczędzić
+fancy = wymyślny / mieć ochotę na
+comprise = składać się z / obejmować
+poster = plakat
+tackle = zmierzyć się (z problemem) / stawić czoła
+bro = brat (potocznie) / ziom
+insane = szalony / obłąkany
+calculate = obliczać / kalkulować
+smash = rozbić / roztrzaskać
+warrant = nakaz / uzasadniać
+strengthen = wzmocnić / umacniać
+strain = napięcie / obciążenie / szczep
+inquiry = dochodzenie / zapytanie
+destination = cel podróży
+affiliate = oddział / filia
+viewer = widz
+gorgeous = przepiękny / cudowny
+contractor = wykonawca / kontrahent
+clue = wskazówka / trop
+compensation = odszkodowanie / rekompensata
+convict = skazać / skazaniec
+designate = wyznaczyć / określić
+framework = struktura / ramy
+elementary = podstawowy / elementarny
+overwhelm = przytłoczyć / ogarnąć
+slam = trzasnąć / zatrzasnąć
+apparent = oczywisty / widoczny / pozorny
+versus = kontra / przeciw
+specify = określić / sprecyzować
+imply = sugerować / oznaczać
+unlikely = mało prawdopodobny / nieprawdopodobny
+outlet = ujście / gniazdko / sklep firmowy
+rub = pocierać / trzeć
+enforce = egzekwować / wymuszać
+guideline = wytyczna / wskazówka
+overseas = za granicą / zagraniczny
+feeding > feed
+deem = uznawać / uważać
+tablet = tabletka / tablet
+span = rozpiętość / okres / obejmować
+fade = blaknąć / zanikać
+certify = poświadczyć / certyfikować
+induce = wywoływać / skłonić
+renew = odnowić / przedłużyć
+composed = opanowany / złożony (z)
+penny = pens / grosz
+grind = mielić / szlifować
+expose = ujawnić / narazić / odsłonić
+-eh
+fiscal = podatkowy / fiskalny
+suite = apartament / zestaw
+bud = pąk / kumpel
+disagree = nie zgadzać się
+authorize = upoważnić / zezwolić
+confront = stawić czoła / skonfrontować
+tier = poziom / warstwa
+bolt = śruba / zasuwa / piorun
+healing = gojenie / uzdrawianie
+blend = mieszanka / mieszać
+buzz = brzęczenie / brzęczeć
+punk = punk / chuligan
+lodge = domek (myśliwski) / złożyć (skargę)
+cope = radzić sobie
+spur = ostroga / pobudzić
+integrity = uczciwość / integralność
+legitimate = prawowity / uzasadniony
+-perry
+ugh = fuj
+grid = siatka / kratka
+sanction = sankcja / zatwierdzić
+-ken
+legislature = władza ustawodawcza / parlament
+indoor = halowy / w pomieszczeniu
+implication = konsekwencja / implikacja
+operational = operacyjny / działający
+stole > steal
+grocery = artykuły spożywcze / sklep spożywczy
+opt = wybrać / zdecydować się
+-wright
+bulk = większość / masa / hurt
+underlie = leżeć u podstaw
+starter = przystawka / rozrusznik
+portray = przedstawiać / portretować
+stair = schodek / stopień
+administer = zarządzać / podawać (lek)
+reinforce = wzmocnić / umocnić
+beside = obok / przy
+colored = kolorowy
+lit > light
+overnight = przez noc / z dnia na dzień
+restricted = ograniczony / zastrzeżony
+indication = oznaka / wskazanie
+harsh = surowy / ostry
+rookie = nowicjusz / żółtodziób
+babe = kochanie / laska (potocznie)
+recipient = odbiorca / biorca
+comply = stosować się (do) / przestrzegać
+closure = zamknięcie
+rental = wynajem / czynsz
+-inter
+consecutive = kolejny / następujący po sobie
+endless = nieskończony / bez końca
+proceeding = postępowanie (sądowe)
+reserved = zarezerwowany / powściągliwy
+squeeze = ściskać / wyciskać
+glow = blask / świecić
+sock = skarpetka
+hype = szum (medialny) / rozgłos
+clash = starcie / konflikt
+toll = opłata (drogowa) / żniwo
+-rev
+binding = wiążący / oprawa
+scatter = rozrzucać / rozpraszać
+accommodation = zakwaterowanie / nocleg
+indigenous = rdzenny / tubylczy
+advisor = doradca
+cafe = kawiarnia
+mock = drwić / próbny
+leap = skok / skakać
+jerk = szarpnięcie / palant
+creep = skradać się / pełzać
+expire = wygasnąć / stracić ważność
+showcase = gablota / prezentować
+sneak = skradać się / zakraść się
+tide = pływ / przypływ
+accomplished = znakomity / utalentowany
+demo = wersja pokazowa / demo
+accelerate = przyspieszać
+elaborate = rozbudowany / rozwinąć (temat)
+retailer = sprzedawca detaliczny / detalista
+animate = ożywiać / animować
+aboard = na pokładzie
+immune = odporny
+meaningful = znaczący / sensowny
+notify = powiadomić / zawiadomić
+drift = dryfować / zaspa
+courtesy = uprzejmość / grzeczność
+mere = zwykły / zaledwie
+carve = rzeźbić / kroić (mięso)
+trim = przycinać / przystrzyc
+vet = weterynarz / sprawdzić (kogoś)
+roster = lista / grafik (dyżurów)
+bio = biografia (krótka)
+accordance = zgodność
+iconic = kultowy / ikoniczny
+protective = ochronny / opiekuńczy
+sexually = seksualnie / płciowo
+skilled = wykwalifikowany / zręczny
+sterling = funt szterling
+sigh = westchnienie / wzdychać
+keeper = opiekun / bramkarz / strażnik
+broker = makler / pośrednik
+generic = ogólny / generyczny
+vacuum = próżnia / odkurzać
+stall = stragan / stoisko
+originate = pochodzić / zapoczątkować
+adjacent = sąsiedni / przyległy
+appreciation = wdzięczność / uznanie
+excessive = nadmierny
+setup = konfiguracja / układ
+applicant = kandydat / wnioskodawca
+stir = mieszać / wzbudzać
+facial = dotyczący twarzy / twarzowy
+wit = dowcip / bystrość
+molecule = cząsteczka / molekuła
+touchdown = przyłożenie (w futbolu) / lądowanie
+cognitive = poznawczy / kognitywny
+cooked > cook
+deciding > decide
+dental = dentystyczny / stomatologiczny
+-thy
+reed = trzcina / stroik
+distress = cierpienie / tarapaty
+prescribe = przepisać (lek) / zalecić
+marker = pisak / marker / znacznik
+commence = rozpocząć
+fatal = śmiertelny / fatalny
+severely = poważnie / surowo
+starve = głodować / głodzić
+retrieve = odzyskać / odnaleźć
+kidnap = porwać
+brew = parzyć / warzyć (piwo)
+lamb = jagnię / jagnięcina
+tin = puszka / cyna
+dodge = unikać / uchylić się
+strap = pasek / ramiączko
+governance = zarządzanie / rządzenie
+importantly = co ważne
+suspicious = podejrzany / podejrzliwy
+-wont
+dial = wybierać (numer) / tarcza
+-stoke
+plea = błaganie / apel
+notable = godny uwagi / znaczący
+provincial = prowincjonalny
+tile = płytka / kafelek / dachówka
+vendor = sprzedawca / dostawca
+outbreak = wybuch (epidemii)
+glorious = chwalebny / wspaniały
+-shaw
+freshman = pierwszoroczniak / pierwszak
+quantum = kwantowy / kwant
+dub = dubbingować / nazwać
+thrive = prosperować / rozkwitać
+soak = moczyć / namoczyć
+measuring > measure
+nationwide = ogólnokrajowy / w całym kraju
+petty = drobny / małostkowy
+tremendous = ogromny / niesamowity
+valued = ceniony
+dispatch = wysłać / wyprawić
+nod = kiwać głową / skinienie
+rig = platforma (wiertnicza) / sfałszować
+creepy = przerażający / niepokojący
+adorable = uroczy / rozkoszny
+lifting > lift
+purchasing > purchase
+unhappy = nieszczęśliwy / niezadowolony
+static = statyczny / zakłócenia
+refine = udoskonalić / rafinować
+revive = ożywić / wskrzesić
+prep = przygotowanie / przygotować
+offset = zrównoważyć / zrekompensować
+consolidate = umocnić / skonsolidować
+inclusion = włączenie / uwzględnienie
+certification = certyfikacja / poświadczenie
+instruct = poinstruować / zlecić
+township = gmina / miasteczko
+brass = mosiądz / instrumenty dęte
+embarrassed = zawstydzony / zakłopotany
+ignorant = niedouczony / nieświadomy
+spam = spam
+flush = spłukać / zarumienić się
+offender = przestępca / sprawca
+stitch = ścieg / szew / zszyć
+repeal = uchylić / znieść (ustawę)
+erect = wznieść / wyprostowany
+empower = umożliwić / upoważnić
+suppress = stłumić / zataić
+divorced = rozwiedziony
+emotionally = emocjonalnie
+meantime = międzyczas / tymczasem
+spite = złość / złośliwość
+diminish = zmniejszać / maleć
+prevail = przeważać / zwyciężyć
+peel = obierać / skórka
+junk = rupiecie / śmieci
+fixture = element stały / rozgrywka
+metric = metryczny / wskaźnik
+stunt = wyczyn kaskaderski
+cleaner = sprzątacz / środek czyszczący
+frustrate = frustrować / udaremnić
+interval = przerwa / odstęp
+herald = zwiastować / herold
+wagon = wóz / wagon
+coup = zamach stanu / przewrót
+trek = wędrówka / wyprawa
+speculation = spekulacja / domysł
+-marc
+reasonably = rozsądnie / dość
+thereby = tym samym / przez to
+sting = żądlić / użądlenie
+conceive = wyobrazić sobie / począć (dziecko)
+hatch = wykluć się / właz
+disposal = usuwanie / dyspozycja
+striker = napastnik / strajkujący
+endeavor = przedsięwzięcie / usiłować
+raider = najeźdźca / łupieżca
+magnitude = wielkość / skala
+-boob
+heck = do licha
+machinery = maszyny / maszyneria
+-palmer
+utterly = całkowicie / zupełnie
+exile = wygnanie / wygnaniec
+accumulate = gromadzić / zbierać się
+textbook = podręcznik
+cab = taksówka / kabina (kierowcy)
+porter = bagażowy / portier
+inmate = więzień / osadzony
+slay = zabić / uśmiercić
+grape = winogrono
+composite = złożony / kompozyt
+gum = guma (do żucia) / dziąsło
+trademark = znak towarowy
+hollow = pusty (w środku) / wydrążony
+disguise = przebranie / przebrać się
+unveil = odsłonić / ujawnić
+splash = chlapać / plusk
+notably = zwłaszcza / w szczególności
+preservation = ochrona / zachowanie
+privately = prywatnie
+reasoning = rozumowanie / argumentacja
+stark = surowy / wyraźny
+educator = pedagog / wychowawca
+neat = schludny / fajny
+operative = działający / agent
+locker = szafka (zamykana)
+levy = nakładać (podatek) / podatek
+dame = dama
+interstate = międzystanowy / autostrada
+distinctive = charakterystyczny / wyróżniający się
+holding > hold
+kindly = uprzejmie / łaskawie
+publicity = rozgłos / reklama
+prosecute = ścigać sądownie / oskarżać
+cooler = chłodziarka / lodówka turystyczna
+shatter = roztrzaskać / rozbić
+batch = partia / seria
+interference = ingerencja / zakłócenia
+contributor = współautor / darczyńca
+enact = uchwalić / odegrać
+superintendent = nadzorca / inspektor
+attain = osiągnąć
+lounge = salon / poczekalnia
+ounce = uncja
+consistency = konsekwencja / spójność / konsystencja
+founding = założycielski / założenie
+-goddamn
+whatsoever = w ogóle / jakikolwiek
+wicked = niegodziwy / nikczemny
+slate = łupek / tabliczka
+simplify = uprościć
+headphone > headphones
+headphones = słuchawki
+shove = pchnąć / wepchnąć
+faint = zemdleć / słaby / nikły
+integral = integralny / całka
+deployment = rozmieszczenie / wdrożenie
+detention = zatrzymanie / areszt
+-lynch
+allowance = zasiłek / kieszonkowe / dodatek
+inspect = sprawdzać / kontrolować
+obey = słuchać (kogoś) / przestrzegać
+memorable = pamiętny / niezapomniany
+poker = poker / pogrzebacz
+thereafter = następnie / później
+circular = okrągły / kolisty
+enlist = zaciągnąć się / zwerbować
+shuttle = wahadłowiec / autobus wahadłowy
+subsidy = dotacja / subwencja
+disrupt = zakłócić / przerwać
+explicit = wyraźny / jednoznaczny
+renowned = słynny / renomowany
+stuffed = wypchany / faszerowany
+substantially = znacznie / w dużej mierze
+viable = opłacalny / wykonalny
+incline = skłaniać się / pochylać
+juvenile = młodociany / nieletni
+vine = winorośl / pnącze
+circulate = krążyć / rozprowadzać
+-tee
+poke = szturchnąć / dźgnąć
+coordinator = koordynator
+royalty = rodzina królewska / tantiemy
+overhead = nad głową / koszty stałe
+blink = mrugać
+reunite = połączyć ponownie / zjednoczyć
+-newton
+-stat
+tuck = wsunąć / wetknąć
+distraction = rozproszenie (uwagi) / rozrywka
+scrub = szorować
+zoom = przybliżyć / zoom
+detain = zatrzymać / aresztować
+thrust = pchnąć / pchnięcie
+reproduce = rozmnażać się / odtworzyć
+conjunction = spójnik / połączenie
+rogue = łotr / łobuz
+consequently = w konsekwencji / wskutek tego
+robust = solidny / krzepki
+vibe = klimat / atmosfera
+tilt = przechylać / nachylenie
+fellowship = stypendium / wspólnota
+supervise = nadzorować
+alumnus = absolwent
+gossip = plotka / plotkować
+congregation = kongregacja / wierni
+glimpse = mignięcie / dostrzec (na chwilę)
+incoming = nadchodzący / przychodzący
+litigation = spór sądowy / postępowanie sądowe
+readily = chętnie / łatwo
+undergraduate = student (studiów licencjackich)
+haunt = nawiedzać / prześladować
+displace = przemieścić / wyprzeć
+practise > practice
+reckon = sądzić / uważać
+fond = czuły / lubiący (coś)
+transgender = transpłciowy
+stern = surowy / rufa
+gal = dziewczyna (potocznie)
+lag = opóźnienie / zostawać w tyle
+tub = wanna / balia
+flare = rozbłysk / raca
+contemplate = rozważać / kontemplować
+notch = nacięcie / poziom
+capitalist = kapitalista / kapitalistyczny
+excel = wyróżniać się / celować (w czymś)
+penetrate = przenikać / penetrować
+crave = pragnąć / pożądać
+quiz = quiz / kartkówka
+sip = łyk / popijać
+enjoyable = przyjemny
+lone = samotny / jedyny
+optional = opcjonalny / nieobowiązkowy
+-yang
+persist = trwać / upierać się
+smack = klaps / uderzyć
+skate = łyżwa / jeździć na łyżwach
+liner = liniowiec / wkładka
+safeguard = zabezpieczenie / chronić
+messy = zabałaganiony / niechlujny
+advocacy = poparcie / rzecznictwo
+arguably = prawdopodobnie / zapewne
+chrome = chrom
+discretion = dyskrecja / uznanie
+literacy = umiejętność czytania i pisania
+persistent = uporczywy / wytrwały
+-aye
+groove = rowek / rytm
+fetch = przynieść / aportować
+inflict = zadawać (ból)
+aspire = aspirować / dążyć
+snatch = wyrwać / chwycić
+intern = stażysta
+niece = siostrzenica / bratanica
+unfold = rozłożyć / rozwijać się
+militant = bojowy / bojownik
+consuming > consume
+liable = odpowiedzialny (prawnie) / podatny
+midst = środek (in the midst of)
+sincerely = szczerze / z poważaniem
+temp = pracownik tymczasowy
+-holly
+reel = szpula / kołowrotek
+slash = ciąć / ukośnik
+-teddy
+tighten = zacisnąć / zaostrzyć
+scoop = gałka (lodów) / nabierać
+devastate = zniszczyć / zdruzgotać
+coincide = zbiegać się / pokrywać się
+stray = bezpański / zbłądzić
+lump = bryła / guz
+navigate = nawigować / żeglować
+contend = rywalizować / twierdzić
+detach = odłączyć / odczepić
+sway = kołysać się / wpływ
+cripple = okaleczyć / sparaliżować
+litter = śmieci / miot / śmiecić
+endorsement = poparcie / rekomendacja
+warp = wypaczyć / osnowa
+cane = laska / trzcina
+abusive = obraźliwy / znęcający się
+extensively = szeroko / obszernie
+prospective = przyszły / potencjalny
+unacceptable = niedopuszczalny / nie do przyjęcia
+flex = napinać / zginać
+chunk = kawałek / kawał
+-ping
+discard = wyrzucić / odrzucić
+shred = strzęp / rozdrobnić
+partition = przegroda / podział
+kitten = kociak / kotek
+broadcaster = nadawca / prezenter
+microwave = mikrofalówka / mikrofala
+lash = bicz / rzęsa / chłostać
+respondent = respondent / pozwany
+differential = różnica / różnicowy
+twitch = drgnąć / tik
+sunlight = światło słoneczne
+-yahoo
+abide = przestrzegać / znosić
+slack = luźny / luz
+brag = przechwalać się
+repay = spłacić / odwdzięczyć się
+gag = knebel / gag
+adhere = przylegać / przestrzegać
+relocate = przenieść / przeprowadzić się
+populate = zaludniać / zamieszkiwać
+disconnect = odłączyć / rozłączyć
+constable = posterunkowy / konstabl
+enclose = załączyć / ogrodzić
+cling = przylgnąć / trzymać się kurczowo
+-comp
+successive = kolejny / następujący po sobie
+timely = na czas / w porę
+flick = pstryknąć / prztyczek
+garment = ubranie / część garderoby
+-hank
+rite = obrządek / rytuał
+challenger = pretendent / konkurent
+articulate = elokwentny / wyartykułować
+cancellation = odwołanie / anulowanie
+-fart
+acclaim = uznanie / okrzyknąć
+scrape = zdrapać / zadrapać
+digest = trawić / streszczenie
+kindle = rozpalić / wzniecić
+planner = planista / terminarz
+enthusiastic = entuzjastyczny / pełen zapału
+paperwork = papierkowa robota / dokumenty
+promptly = szybko / punktualnie
+tract = przestrzeń / układ (pokarmowy)
+exhaust = wyczerpać / spaliny
+salute = salutować / oddać honory
+humiliate = upokorzyć
+beacon = latarnia / sygnał świetlny
+unleash = uwolnić / rozpętać
+phantom = widmo / upiór
+biscuit = herbatnik / ciastko
+airway = drogi oddechowe / linia lotnicza
+rug = dywanik / chodnik
+outlaw = wyjęty spod prawa / zakazać
+distort = zniekształcać / wypaczać
+inherent = nieodłączny / wrodzony
+inland = śródlądowy / w głąb lądu
+notorious = osławiony / notoryczny
+straightforward = prosty / bezpośredni
+vicious = okrutny / wściekły
+peek = zerkać / zerknięcie
+prom = bal (maturalny)
+-hooker
+seeker = poszukiwacz
+dart = rzutka / rzucić się
+greenhouse = szklarnia
+vulnerability = podatność / wrażliwość
+temptation = pokusa
+timer = minutnik / czasomierz
+hopeful = pełen nadziei / obiecujący
+degrade = poniżać / pogarszać
+withhold = wstrzymać / zataić
+protagonist = główny bohater / protagonista
+offering = oferta / ofiara
+woody = drzewiasty / lesisty
+exemption = zwolnienie (z obowiązku)
+breaker = wyłącznik / łamacz
+inferior = gorszy / niższy
+hallway = korytarz / przedpokój
+proxy = pełnomocnik / pośrednik
+aspiration = aspiracja / dążenie
+allocation = przydział / alokacja
+garner = zebrać / zdobyć
+grandpa = dziadek
+fundraising = zbiórka pieniędzy
+-jill
+reliance = zależność / poleganie
+retention = zatrzymanie / utrzymanie
+spoiled = rozpieszczony / zepsuty
+sympathetic = współczujący / życzliwy
+pup = szczeniak
+devise = wymyślić / opracować
+ethnicity = pochodzenie etniczne
+registry = rejestr
+precaution = środek ostrożności
+-dong
+intensify = nasilać / wzmagać
+hustle = krzątanina / pośpiech
+grease = smar / tłuszcz
+contaminate = zanieczyścić / skazić
+validate = potwierdzić / zatwierdzić
+mash = ugniatać / purée
+predominantly = głównie / przeważnie
+vacant = wolny / pusty
+compress = ściskać / kompres
+songwriter = autor piosenek
+impair = osłabiać / uszkadzać
+gore = rozlew krwi
+ensemble = zespół / komplet
+puff = dmuchać / kłąb (dymu)
+woodland = las / teren leśny
+protector = obrońca / opiekun
+crank = korba / zrzęda
+reassure = uspokoić / zapewnić
+surrounding = okoliczny / otaczający
+-tucker
+bounty = nagroda / hojność
+reclaim = odzyskać
+hum = nucić / buczeć
+recycle = przetwarzać / poddawać recyklingowi
+extinction = wymarcie / wyginięcie
+align = wyrównać / dostosować
+contradict = zaprzeczać / przeczyć
+dummy = manekin / głupek / smoczek
+halo = aureola
+credential > credentials
+credentials = kwalifikacje / dane logowania
+salvage = ratować / ocalić
+dread = obawiać się / strach
+-chapman
+collaborative = wspólny / oparty na współpracy
+-dom
+foremost = najważniejszy / czołowy
+jade = nefryt / jadeit
+photoshop = przerabiać zdjęcie
+prevalent = powszechny / rozpowszechniony
+pertain = dotyczyć / odnosić się
+whoop = okrzyk (radości)
+idle = bezczynny / próżnować
+swipe = przesunąć (palcem)
+mimic = naśladować / imitować
+perk = dodatek (do pensji) / korzyść
+quarry = kamieniołom
+recur = powtarzać się / powracać
+arcade = salon gier / arkada
+crest = grzebień / szczyt / herb
+recount = opowiedzieć / przeliczyć ponownie
+indulge = pobłażać / oddawać się (czemuś)
+stalk = łodyga / prześladować
+inhibit = hamować / powstrzymywać
+discontinue = zaprzestać / wycofać
+foe = wróg
+psycho = psychol
+cache = pamięć podręczna / skrytka
+promoter = promotor / organizator
+blush = rumienić się / rumieniec
+stride = kroczyć / krok
+rename = zmienić nazwę
+awaken = obudzić / przebudzić się
+amusement = rozrywka / rozbawienie
+delightful = zachwycający / uroczy
+fairness = sprawiedliwość / uczciwość
+fundamentally = zasadniczo / fundamentalnie
+outrageous = oburzający / skandaliczny
+undercover = tajny / pod przykryciem
+rattle = grzechotać / grzechotka
+flap = klapa / trzepotać
+heath = wrzosowisko
+panda = panda
+tally = podliczać / wynik
+vanity = próżność / toaletka
+limestone = wapień
+-lade
+tweak = drobna poprawka / podkręcić
+flagship = sztandarowy / flagowy
+diaper = pielucha
+comprehend = zrozumieć / pojmować
+hardship = trudność / niedola
+wed = poślubić / pobrać się
+upright = pionowy / wyprostowany
+-ooh
+stainless = nierdzewny
+teaching = nauczanie
+turf = murawa / darń
+cuff = mankiet
+overturn = przewrócić / obalić / unieważnić
+brow = brew / czoło
+renovate = odnawiać / remontować
+coma = śpiączka
+stagger = zataczać się / zadziwić
+enhancement = ulepszenie / wzmocnienie
+trouser > trousers
+trousers = spodnie
+soften = zmiękczyć / złagodzić
+ambush = zasadzka / zaatakować z zasadzki
+withstand = wytrzymać / oprzeć się
+termination = zakończenie / wypowiedzenie (umowy)
+persona = wizerunek / postać
+chap = gość / facet
+sever = zerwać / odciąć
+lurk = czaić się
+oyster = ostryga
+classy = z klasą / elegancki
+gasp = łapać powietrze / westchnąć
+defer = odroczyć / odłożyć
+dissertation = rozprawa / dysertacja
+-chandler
+eligibility = uprawnienie / kwalifikowalność
+forensic = kryminalistyczny / sądowy
+forthcoming = nadchodzący / zbliżający się
+-lib
+relevance = znaczenie / istotność
+remotely = zdalnie / z daleka
+vivid = żywy / wyrazisty
+affiliation = przynależność / powiązanie
+revoke = cofnąć / unieważnić
+tame = oswoić / oswojony
+ware = towar / wyroby
+contention = spór / rywalizacja
+hover = unosić się / zawisnąć
+tracker = tropiciel / urządzenie śledzące
+sniff = wąchać / pociągać nosem
+shuffle = tasować / powłóczyć nogami
+feud = waśń / spór
+buff = miłośnik / polerować
+emergence = pojawienie się / powstanie
+endurance = wytrzymałość / wytrwałość
+potent = silny / potężny
+reverend = wielebny / pastor
+scrutiny = dokładne badanie / kontrola
+-thereof
+unchanged = niezmieniony / bez zmian
+whereby = na mocy którego / przez co
+worthwhile = wart zachodu / opłacalny
+waive = zrzec się / odstąpić (od czegoś)
+hulk = kolos / wrak
+hinge = zawias / zależeć (od)
+augment = zwiększać / powiększać
+propel = napędzać / popychać
+-beck
+residency = pobyt / rezydentura
+bluff = blef / blefować
+aerospace = lotniczy i kosmiczny
+null = zerowy / nieważny
+paramount = najważniejszy / nadrzędny
+schooling = nauka szkolna / edukacja
+unpaid = niezapłacony / bezpłatny (urlop)
+arbitration = arbitraż
+fest = festiwal
+announcer = spiker / konferansjer
+overload = przeciążyć / przeciążenie
+enclosure = ogrodzenie / załącznik
+precinct = okręg / komisariat
+sear = przypalać / obsmażać
+-auburn
+devastated = zdruzgotany / zniszczony
+-ish
+onset = początek (choroby)
+presently = obecnie / wkrótce
+unfinished = niedokończony
+remnant = pozostałość / resztka
+mould > mold
+mold = pleśń / forma (odlewnicza)
+verge = skraj / krawędź
+unload = rozładować / wyładować
+baseline = punkt odniesienia / linia bazowa
+quotation = cytat / wycena
+confer = nadać / naradzać się
+bidder = licytant / oferent
+nurture = pielęgnować / wychowywać
+-bate
+taper = zwężać się / stopniowo maleć
+shutter = okiennica / migawka
+sinner = grzesznik
+aggravate = pogarszać / drażnić
+downward = w dół / spadkowy
+hourly = godzinowy / co godzinę
+marginal = nieznaczny / marginalny
+respectful = pełen szacunku
+scum = szumowina / kożuch (piana)
+shady = cienisty / podejrzany
+vogue = moda
+wildly = dziko / szalenie
+-clipper
+hash = skrót / siekanka
+reap = zbierać (plony) / żąć
+standardize = ujednolicić / standaryzować
+blackberry = jeżyna
+shopper = klient / kupujący
+inflate = nadmuchać / zawyżać
+novelist = powieściopisarz
+duct = przewód / kanał
+footstep = krok / odgłos kroków
+buckle = sprzączka / zapinać
+-piper
+kneel = klęczeć / uklęknąć
+tug = szarpnąć / holownik
+wink = mrugnąć / mrugnięcie
+dunk = wsad (w koszykówce) / zanurzyć
+gin = dżin / gin
+grim = ponury / srogi
+glare = oślepiający blask / piorunować wzrokiem
+imperative = konieczny / tryb rozkazujący
+crate = skrzynia / skrzynka
+beware = strzec się / uważać
+contamination = skażenie / zanieczyszczenie
+haired = włosy (o kolorze, np. red-haired)
+insulting = obraźliwy
+responsive = szybko reagujący / wrażliwy
+collide = zderzyć się / kolidować
+novelty = nowość / nowinka
+turnout = frekwencja
+customize = dostosować / spersonalizować
+laurel = laur / wawrzyn
+ornament = ozdoba / ornament
+stirring > stir
+stint = okres (pracy)
+semantic = semantyczny
+courtyard = dziedziniec / podwórze
+override = unieważnić / uchylić / nadpisać
+compute = obliczać
+rift = rozłam / szczelina
+oppress = uciskać / gnębić
+giveaway = rozdanie / konkurs z nagrodami
+revert = powrócić (do poprzedniego stanu)
+baffle = zbijać z tropu / wprawiać w zakłopotanie
+conserve = oszczędzać / chronić
+-dell
+leftover = resztka / pozostały
+trajectory = trajektoria / tor lotu
+apt = trafny / skłonny
+irrigation = nawadnianie
+killing > kill
+lastly = na koniec / wreszcie
+tinder = podpałka / hubka
+-hitter
+-plumb
+fundraiser = zbiórka pieniędzy / kwestarz
+incidence = częstość występowania
+chore = obowiązek domowy
+blur = rozmazać / rozmyć
+gala = gala / uroczystość
+donut = pączek (z dziurką)
+sane = zdrowy na umyśle / rozsądny
+yarn = włóczka / przędza
+loot = łup / plądrować
+handler = opiekun / treser
+flatter = schlebiać / pochlebiać
+rein = lejce / wodze
+peep = zerkać / podglądać
+lapse = uchybienie / upływ (czasu)
+bending > bend
+countdown = odliczanie
+rigorous = rygorystyczny / dokładny
+suppression = stłumienie / zatajenie
+validation = potwierdzenie / walidacja
+exert = wywierać (wpływ) / wytężać
+graft = przeszczep / szczepić
+reboot = uruchomić ponownie / restart
+inquire = pytać / dowiadywać się
+erupt = wybuchnąć
+diversify = urozmaicić / dywersyfikować
+culminate = kończyć się / osiągnąć szczyt
+appropriation = przywłaszczenie / przydział środków
+tangle = plątanina / splątać
+harden = utwardzić / stwardnieć
+fabricate = sfabrykować / wytworzyć
+eater = zjadacz / osoba jedząca
+envision = wyobrażać sobie / przewidywać
+traverse = przemierzać
+shear = strzyc (owce) / ścinać
+leopard = lampart
+libertarian = libertarianin / libertariański
+-stein
+enchant = oczarować / zaczarować
+advent = nadejście / pojawienie się
+dusty = zakurzony
+inaugural = inauguracyjny / pierwszy
+muscular = muskularny / mięśniowy
+panties = majtki / figi
+proprietary = zastrzeżony / własnościowy
+riverside = brzeg rzeki
+speedy = szybki / prędki
+cove = zatoczka
+fumble = grzebać (niezdarnie) / upuścić
+hijack = porwać (samolot) / uprowadzić
+stakeholder = interesariusz / zainteresowana strona
+impairment = upośledzenie / osłabienie
+abduct = uprowadzić / porwać
+mystic = mistyk / mistyczny
+scissor > scissors
+scissors = nożyczki
+nugget = bryłka / samorodek
+debit = debet / obciążyć (konto)
+numb = zdrętwiały / odrętwiały
+amplify = wzmocnić / nagłośnić
+collateral = zabezpieczenie (kredytu) / uboczny
+dire = straszny / tragiczny
+dreadful = okropny / straszny
+earnest = poważny / szczery
+-herein
+ineffective = nieskuteczny
+outdate > outdated
+outdated = przestarzały / nieaktualny
+prevalence = powszechność / rozpowszechnienie
+saturated = nasycony
+softball = softball
+storytelling = opowiadanie historii
+trivial = błahy / trywialny
+uplift = podnieść (na duchu)
+char = zwęglić / opalić
+shutdown = wyłączenie / zamknięcie
+lumber = drewno (budowlane)
+pastry = ciasto / ciastko
+antiquity = starożytność / antyk
+climax = punkt kulminacyjny
+-darn
+granny = babcia
+racer = wyścigowiec / zawodnik (wyścigów)
+hive = ul / rój
+decor = wystrój
+drastically = drastycznie
+formidable = budzący respekt / groźny
+fuzzy = niewyraźny / puszysty
+inception = początek / powstanie
+negligence = zaniedbanie / niedbalstwo
+-nexus
+numerical = liczbowy / numeryczny
+unconstitutional = niekonstytucyjny
+evade = unikać / wymykać się
+caucus = klub (partyjny) / zebranie partyjne
+curate = być kuratorem / dobierać (treści)
+genital = płciowy / genitalny
+-redskin
+raptor = ptak drapieżny / raptor
+contraction = skurcz / forma skrócona
+qualifier = eliminacje / zakwalifikowany zawodnik
+hassle = kłopot / zawracanie głowy
+ripple = zmarszczka (na wodzie) / falować
+condolence > condolences
+condolences = kondolencje
+blueprint = plan / projekt
+outing = wycieczka / wypad
+woe = nieszczęście / żałość
+resentment = uraza / niechęć
+amazingly = zdumiewająco / niesamowicie
+-bam
+disrespectful = lekceważący / niegrzeczny
+-koch
+mileage = przebieg (w milach)
+nutritional = odżywczy
+-ow
+plausible = prawdopodobny / wiarygodny
+precipitation = opady (deszczu, śniegu)
+-shits
+supremacy = dominacja / zwierzchnictwo
+unused = nieużywany / niewykorzystany
+diner = bar (przydrożny) / gość (restauracji)
+commuter = osoba dojeżdżająca do pracy
+muster = zebrać / wykrzesać
+dazzle = olśnić / oślepić
+assassinate = dokonać zamachu / zamordować
+interception = przechwycenie
+-beau
+seduce = uwieść
+lookout = punkt obserwacyjny / czujka
+clog = zatkać / chodak
+rave = zachwycać się / impreza (techno)
+catcher = łapacz
+steward = steward / zarządca
+punt = kopnięcie (piłki) / łódka
+glide = szybować / sunąć
+vile = podły / obrzydliwy
+-willy
+implicate = obciążać (winą) / wplątać
+rumble = dudnić / dudnienie
+comfy = wygodny
+-fiat
+-fowler
+-gee
+inactive = nieaktywny / bezczynny
+legitimacy = legalność / prawomocność
+-sis
+statewide = ogólnostanowy
+stationary = nieruchomy / stacjonarny
+fatality = ofiara śmiertelna
+stripper = striptizerka / striptizer
+-homo
+discredit = zdyskredytować
+liaison = łącznik / współpraca
+rinse = płukać / opłukać
+accumulation = nagromadzenie / akumulacja
+clinch = przypieczętować (zwycięstwo)
+juror = przysięgły / ławnik
+entertainer = artysta estradowy
+crook = oszust / kanciarz
+confiscate = skonfiskować
+ascend = wspinać się / wznosić się
+scarce = rzadki / skąpy
+tout = zachwalać / naganiacz
+facet = aspekt / faseta
+erode = erodować / podkopywać
+underrate = nie doceniać
+alienate = zrażać (do siebie) / alienować
+multinational = międzynarodowy / koncern
+converse = rozmawiać / odwrotny
+portrayal = przedstawienie / portret
+heighten = zwiększyć / wzmóc
+canoe = kajak / kanu
+armored = opancerzony
+bandwidth = przepustowość
+-meth
+vastly = znacznie / ogromnie
+occupant = mieszkaniec / pasażer
+limp = kuleć / wiotki
+proponent = zwolennik / orędownik
+agony = męczarnia / agonia
+binge = objadać się / ciąg (np. oglądania)
+obstruction = przeszkoda / utrudnianie
+autopsy = sekcja zwłok
+embryo = zarodek / embrion
+colon = dwukropek / okrężnica
+tidy = schludny / sprzątać
+backdrop = tło
+-reeve
+vibrate = wibrować / drgać
+downside = wada / minus
+depiction = przedstawienie / opis
+launder = prać (też o pieniądzach)
+prosper = prosperować / kwitnąć
+cradle = kołyska / kolebka
+delusion = urojenie / złudzenie
+hitch = przeszkoda / jechać autostopem
+banish = wygnać / wypędzić
+informative = pouczający / informacyjny
+proliferation = rozprzestrzenianie / rozprzestrzenienie
+rotary = obrotowy / rotacyjny
+unseen = niewidziany / niezauważony
+utmost = najwyższy / największy
+reversal = odwrócenie / zwrot
+riff = riff
+feeder = karmnik / podajnik
+blazer = marynarka / blezer
+outgoing = towarzyski / ustępujący
+slump = spadek / załamanie
+flux = ciągła zmiana / strumień
+mourn = opłakiwać / być w żałobie
+flatten = spłaszczyć
+telegram = telegram
+roam = wędrować / błąkać się
+-madden
+gloss = połysk / objaśnienie
+beep = sygnał dźwiękowy / pikać
+conditional = warunkowy
+resonate = rezonować / poruszać (kogoś)
+bearer = okaziciel / posiadacz
+indict = postawić w stan oskarżenia
+adorn = ozdabiać
+setback = niepowodzenie / komplikacja
+imprint = odcisk / ślad
+bestow = obdarzyć / nadać
+sling = proca / temblak / nosidełko
+denomination = wyznanie / nominał
+interviewer = prowadzący wywiad
+adjustable = regulowany
+backstage = za kulisami
+breathtaking = zapierający dech w piersiach
+calculus = rachunek różniczkowy
+careless = nieostrożny / niedbały
+cerebral = mózgowy / intelektualny
+crimson = karmazynowy / szkarłatny
+curly = kręcony / kędzierzawy
+evidently = najwyraźniej / ewidentnie
+flawless = nieskazitelny / bezbłędny
+-hale
+-ness
+prolific = płodny (o twórcy)
+prosperous = zamożny / dobrze prosperujący
+rugged = surowy / wyboisty / wytrzymały
+scholarly = naukowy / akademicki
+segregation = segregacja
+sleeper = śpiący / wagon sypialny
+muffin = muffinka / babeczka
+perpetuate = utrwalać / podtrzymywać
+islander = wyspiarz
+umpire = sędzia (sportowy)
+-grouping
+-gunner
+meltdown = załamanie / stopienie rdzenia
+deplete = wyczerpać / uszczuplić
+swirl = wir / wirować
+reinstate = przywrócić (na stanowisko)
+cortex = kora (mózgu)
+economical = oszczędny / ekonomiczny
+-gaga
+impeachment = impeachment / postawienie w stan oskarżenia
+inherently = z natury / nieodłącznie
+-pas
+sloppy = niechlujny / niedbały
+surreal = surrealistyczny / nierealny
+landslide = osuwisko / miażdżące zwycięstwo
+personalize = personalizować
+gild = pozłacać
+whack = walnąć / uderzenie
+bog = bagno / torfowisko
+fulfil > fulfill
+fulfill = spełnić / wypełnić
+knuckle = kostka (dłoni)
+grievance = skarga / pretensja
+hind = tylny / łania
+entrust = powierzyć
+submerge = zanurzyć / zatopić
+nag = zrzędzić / marudzić
+cameo = epizod (rola) / kamea
+clarification = wyjaśnienie
+dispense = wydawać / rozdawać
+weekday = dzień roboczy
+attest = poświadczyć / zaświadczyć
+pageant = konkurs piękności / widowisko
+throttle = dławić / przepustnica
+-tanner
+hydrate = nawodnić
+berth = koja / miejsce do cumowania
+hush = uciszyć / cisza
+contagious = zaraźliwy / zakaźny
+conveniently = dogodnie / wygodnie
+fearful = bojaźliwy / przestraszony
+festive = świąteczny / odświętny
+improper = niewłaściwy / niestosowny
+influx = napływ
+reflective = refleksyjny / odblaskowy
+resilience = odporność / sprężystość
+silently = cicho / w milczeniu
+-tang
+maverick = indywidualista
+unsettle = zaniepokoić / wytrącić z równowagi
+incite = podżegać
+poise = opanowanie / gracja
+gunman = uzbrojony napastnik / strzelec
+immerse = zanurzyć / pogrążyć się
+-skipper
+-buster
+filler = wypełniacz
+bodyguard = ochroniarz
+blizzard = zamieć / śnieżyca
+characterization = charakterystyka
+constrain = ograniczać
+fortify = umacniać / wzmacniać
+downgrade = obniżyć / obniżenie (rangi)
+-cavalier
+optimum = optymalny / optimum
+glorify = gloryfikować / wychwalać
+goody = smakołyk
+subdue = ujarzmić / stłumić
+apprenticeship = praktyka zawodowa / nauka zawodu
+fluctuation = wahanie
+affirmative = twierdzący / potwierdzający
+ambiguous = niejednoznaczny / dwuznaczny
+circa = około
+-dumbass
+heartbreaking = łamiący serce
+indicative = wskazujący (na coś)
+jolly = wesoły / radosny
+mastery = mistrzostwo / opanowanie
+sanitation = kanalizacja / warunki sanitarne
+secrecy = tajemnica / dyskrecja
+-springer
+sweetie = kochanie / słodziak
+unnamed = nienazwany / anonimowy
+wellness = dobre samopoczucie
+deposition = zeznanie / usunięcie (z urzędu)
+snapshot = zdjęcie / migawka
+pamphlet = broszura / ulotka
+devour = pożerać / pochłaniać
+condense = skraplać / skondensować
+landowner = właściciel ziemski
+interchange = węzeł (drogowy) / wymiana
+fume = opary / wściekać się
+covert = tajny / potajemny
+snoop = węszyć / szpiegować
+hoard = gromadzić / zapas
+sneeze = kichać / kichnięcie
+appendix = załącznik / wyrostek robaczkowy
+-burgess
+shun = unikać / stronić (od)
+revamp = odnowić / przerobić
+shiver = drżeć / dreszcz
+-sawyer
+residual = resztkowy / pozostały
+belonging = przynależność
+complementary = uzupełniający się / komplementarny
+connectivity = łączność
+eminent = wybitny / znakomity
+furry = futrzany / puszysty
+lucrative = dochodowy / lukratywny
+moderately = umiarkowanie
+outskirts = obrzeża / peryferie
+-rue
+savvy = obeznany / bystry
+-sheila
+sparkling = musujący / błyszczący
+-sup
+superficial = powierzchowny
+tailored = szyty na miarę / dopasowany
+upstream = w górę rzeki / pod prąd
+waterfront = nabrzeże
+mend = naprawiać / cerować
+craze = szał / moda
+downfall = upadek / zguba
+taint = splamić / skazić
+viola = altówka
+tremble = drżeć / trząść się
+redirect = przekierować
+obstruct = blokować / utrudniać
+cram = wpychać / wkuwać
+nuke = broń atomowa / odgrzać w mikrofalówce
+lite = lekki / w wersji uproszczonej
+grapple = zmagać się / mocować się
+-roach
+heed = zważać (na) / uwaga
+mandarin = mandarynka / język mandaryński
+bolster = wzmocnić / podeprzeć
+adjoin = sąsiadować / graniczyć
+cloudy = pochmurny / mętny
+compassionate = współczujący / litościwy
+cumulative = łączny / skumulowany
+detrimental = szkodliwy
+faux = sztuczny / fałszywy
+intricate = zawiły / misterny
+lore = tradycja (ustna) / wiedza
+lush = bujny / soczysty
+rampant = nieokiełznany / szerzący się
+urgency = pilność / nagłość
+midterm = egzamin śródsemestralny / połowa kadencji
+vie = rywalizować
+slipper = kapeć / pantofel
+recharge = naładować (ponownie)
+infuse = zaparzać / napełniać (czymś)
+crib = łóżeczko dziecięce / ściąga
+obligate = zobowiązywać
+substitution = zastąpienie / zmiana (zawodnika)
+inhabit = zamieszkiwać
+restroom = toaleta
+-weir
+chime = kurant / dzwonić
+deflect = odbić / odwrócić (uwagę)
+memorize = nauczyć się na pamięć / zapamiętać
+teaser = zapowiedź / zajawka
+nip = uszczypnąć / podgryzać
+ultrasound = ultradźwięki / USG
+skim = przejrzeć pobieżnie / zbierać (z wierzchu)
+-spinner
+-hopper
+pouch = woreczek / sakiewka / torba (kangura)
+jab = szturchnąć / cios prosty
+procure = zdobyć / pozyskać
+clot = skrzep / krzepnąć
+slum = slumsy / dzielnica nędzy
+inconsistency = niekonsekwencja / niespójność
+ledger = księga (rachunkowa)
+academia = środowisko akademickie
+avoidance = unikanie
+empowerment = wzmocnienie / upodmiotowienie
+ensuing = następujący / wynikły
+flair = talent / polot
+lax = pobłażliwy / luźny
+marking = oznaczenie / ocenianie
+pastoral = duszpasterski / sielski
+prominence = znaczenie / rozgłos
+reactive = reaktywny
+seismic = sejsmiczny
+-yah
+skater = łyżwiarz / deskorolkarz
+brighten = rozjaśnić / poweselić
+initiation = rozpoczęcie / inicjacja
+relegate = zdegradować / spychać (na dalszy plan)
+loathe = nie znosić / brzydzić się
+refute = obalić (twierdzenie)
+haze = mgiełka / zamglenie
+contingency = ewentualność / nieprzewidziany wypadek
+recruiter = rekruter / osoba rekrutująca
+maroon = bordowy / porzucić (na wyspie)
+entice = kusić / zwabić
+swat = pacnąć (muchę)
+sparkle = błyszczeć / iskra
+snag = haczyk (problem) / zaciągnąć (ubranie)
+outpost = placówka / posterunek
+solicit = zabiegać (o coś) / nagabywać
+homestead = gospodarstwo / zagroda
+-chevy
+-adobe
+conversely = odwrotnie / i na odwrót
+distinctly = wyraźnie
+gunfire = strzały / strzelanina
+impend > impending
+impending = nadciągający / zbliżający się
+knowledgeable = dobrze poinformowany / znający się na rzeczy
+playful = figlarny / wesoły
+runoff = druga tura (wyborów) / spływ (wody)
+spooky = upiorny / straszny
+stealth = skradanie się / ukradkowy
+suspense = napięcie / niepewność
+tad = odrobina / troszkę
+unreliable = zawodny / niewiarygodny
+upbeat = optymistyczny / radosny
+usable = użyteczny / nadający się do użytku
+climber = wspinacz / alpinista
+overrun = opanować / przekroczyć (czas, koszty)
+dangle = zwisać / dyndać
+hone = doskonalić / szlifować (umiejętność)
+repression = represja / tłumienie
+stalker = prześladowca / stalker
+grime = brud
+reload = przeładować / wczytać ponownie
+wharf = nabrzeże / przystań
+-rad
+taker = biorca / chętny
+fabrication = zmyślenie / wytwarzanie
+detachment = dystans / oddział
+apprehend = zatrzymać / pojmać
+overhear = podsłuchać (niechcący)
+counterfeit = podrobiony / fałszywy
+outnumber = przewyższać liczebnie
+crouch = kucać / przykucnąć
+-mesa
+finalize = sfinalizować / zakończyć
+brood = rozmyślać (ponuro) / wylęg
+unravel = rozwikłać / rozplątać
+redefine = zdefiniować na nowo
+ordain = wyświęcić / zarządzić
+splinter = drzazga / odłamek
+ashore = na brzeg / na ląd
+fore = przedni
+forefront = czołówka / pierwszy plan
+hardened = zahartowany / stwardniały
+inhabited = zamieszkany
+jeopardy = zagrożenie / niebezpieczeństwo
+pep = wigor / energia
+sneaky = podstępny / przebiegły
+starvation = głód / głodzenie
+wellbeing = dobre samopoczucie / dobrostan
+annuity = renta (dożywotnia)
+handgun = pistolet
+puncture = przebić / przebicie (opony)
+rendition = wykonanie (utworu) / interpretacja
+omission = pominięcie / zaniedbanie
+guise = pozór / przebranie
+intersect = przecinać się / krzyżować się
+expectancy = oczekiwanie / (life expectancy) długość życia
+utilise > utilize
+utilize = wykorzystywać / używać
+sham = oszustwo / fikcja
+sentinel = wartownik / strażnik
+antagonist = przeciwnik / antagonista
+grate = ucierać (na tarce) / krata
+chatter = gadać / paplanina
+radiate = promieniować
+trolley = wózek (sklepowy) / tramwaj
+bunk = prycza / koja
+-kicker
+aloud = na głos / głośno
+angular = kanciasty / kątowy
+brethren = bracia (w wierze)
+comparatively = stosunkowo
+crafting = rękodzieło
+delusional = mający urojenia
+diligence = pilność / staranność
+dumpster = kontener na śmieci
+existent = istniejący
+glamour = blask / przepych
+introductory = wstępny / wprowadzający
+postage = opłata pocztowa
+relentless = nieustępliwy / bezlitosny
+ridiculously = absurdalnie / śmiesznie
+trustworthy = godny zaufania
+makeover = metamorfoza / zmiana wyglądu
+slayer = pogromca / zabójca
+thwart = pokrzyżować / udaremnić
+mingle = mieszać się / wmieszać się (w tłum)
+glaze = glazura / polewa
+-arbor
+transcend = wykraczać poza / przekraczać
+foreclosure = zajęcie nieruchomości
+tinker = majstrować
+claimant = osoba zgłaszająca roszczenie
+conjure = wyczarować / przywołać
+shortcoming = wada / niedociągnięcie
+shack = chata / buda
+skew = zniekształcać / przekrzywić
+trot = kłus / truchtać
+stipulate = zastrzegać / określać (w umowie)
+refurbish = odnowić / wyremontować
+tamper = manipulować (przy czymś) / majstrować
+exacerbate = zaostrzyć / pogorszyć
+avid = zapalony / gorliwy
+bland = mdły / nijaki
+bridal = ślubny
+clueless = niezorientowany / bezradny
+crappy = badziewny / kiepski
+glamorous = olśniewający / elegancki
+payable = płatny / do zapłaty
+pivotal = kluczowy
+resilient = odporny / wytrzymały
+roaming = roaming / wędrowny
+tedious = nużący / żmudny
+dizzy = mający zawroty głowy / oszołomiony
+segregate = oddzielać / segregować
+disapprove = nie pochwalać / potępiać
+coop = kurnik
+renounce = wyrzec się / zrzec się
+retake = odzyskać / powtórzyć (egzamin)
+agitate = wzburzyć / agitować
+acquit = uniewinnić
+kink = załamanie / dziwactwo
+covet = pożądać / pragnąć (cudzego)
+pinnacle = szczyt
+synthesize = syntetyzować / łączyć w całość
+socialize = udzielać się towarzysko
+intoxicate = odurzyć / upić
+errand = sprawa do załatwienia
+drape = udrapować / zasłona
+dab = lekko przyłożyć / odrobina
+-retard
+misconception = błędne przekonanie
+bulge = wybrzuszenie / wystawać
+powerhouse = potęga / siła napędowa
+crease = zagniecenie / zmarszczka
+surrogate = zastępczy / surogat
+ceremonial = ceremonialny / uroczysty
+concurrent = równoczesny / jednoczesny
+-derrick
+differentiation = różnicowanie / rozróżnienie
+hiatus = przerwa / luka
+mindful = uważny / świadomy (czegoś)
+myriad = mnóstwo / niezliczony
+nasal = nosowy
+neatly = schludnie / starannie
+negativity = negatywne nastawienie
+noteworthy = godny uwagi
+radiant = promienny / promieniujący
+sanity = zdrowie psychiczne / rozsądek
+-wen
+yearbook = księga pamiątkowa / rocznik
+refill = dolewka / napełnić ponownie
+relish = rozkoszować się / dodatek (sos)
+coroner = koroner
+conditioner = odżywka (do włosów)
+bloat = wzdęcie / puchnąć
+-dun
+underdog = słabszy (w rywalizacji)
+outage = przerwa w dostawie (prądu) / awaria
+-lar
+superpower = supermocarstwo / supermoc
+consultancy = doradztwo / firma konsultingowa
+visionary = wizjoner / wizjonerski
+dredge = pogłębiać (dno) / wygrzebać
+evaporate = wyparować
+rampage = szał / siać zniszczenie
+washer = pralka / podkładka
+expressly = wyraźnie / specjalnie
+nightly = conocny / co noc
+notwithstanding = pomimo / niezależnie od
+progressively = stopniowo / coraz bardziej
+unstoppable = niepowstrzymany
+upfront = z góry (o płatności) / szczery
+adventurer = poszukiwacz przygód / awanturnik
+stifle = tłumić / dusić
+steamer = parowiec / parowar
+simmer = gotować na wolnym ogniu
+fluctuate = wahać się / zmieniać się
+takeaway = jedzenie na wynos / wniosek
+strut = kroczyć dumnie
+sturdy = mocny / solidny
+barrow = taczka
+heave = podnosić z wysiłkiem / falować
+lavish = hojny / wystawny
+snort = parskać / prychać
+mastermind = mózg (operacji)
+sag = obwisać / zapadać się
+parry = odparować (cios) / odpierać
+captivate = urzekać / oczarować
+boon = dobrodziejstwo
+impeach = postawić w stan oskarżenia
+staffer = pracownik / członek personelu
+pinpoint = wskazać dokładnie / zlokalizować
+grudge = uraza / żal
+blurred = rozmazany / niewyraźny
+breadth = szerokość / rozpiętość
+containment = powstrzymywanie / ograniczenie
+experimentation = eksperymentowanie
+grumpy = zrzędliwy / marudny
+immersion = zanurzenie / immersja
+intrinsic = wewnętrzny / nieodłączny
+-mercer
+-thatcher
+stuffing = nadzienie / farsz
+trivia = ciekawostki
+turbulent = burzliwy / niespokojny
+unmarried = niezamężna / nieżonaty
+grunt = chrząkać / chrząknięcie
+repress = tłumić / represjonować
+delve = zagłębiać się
+detonate = zdetonować / wybuchnąć
+radial = promienisty / promieniowy
+-lakh
+trickle = sączyć się / strużka
+orderly = uporządkowany / sanitariusz
+blocker = bloker / blokujący
+doodle = bazgrać / bazgroły
+meddle = wtrącać się
+exemplify = być przykładem / ilustrować
+ascent = wspinaczka / wejście (na szczyt)
+squirt = trysnąć / strumień
+scorch = przypalić / spalić (słońcem)
+thump = walnąć / głuche uderzenie
+darken = ściemnić / ciemnieć
+morph = przekształcić się
+sculpt = rzeźbić
+propeller = śmigło / śruba (okrętowa)
+brilliantly = błyskotliwie / wspaniale
+confinement = zamknięcie / izolacja
+digestive = trawienny
+disruptive = przeszkadzający / przełomowy
+epilepsy = padaczka / epilepsja
+inefficient = niewydajny / nieefektywny
+instrumentation = aparatura pomiarowa / instrumentacja
+mitigation = łagodzenie / złagodzenie
+obscene = obsceniczny / nieprzyzwoity
+underworld = półświatek / zaświaty
+wiggle = kręcić (się) / ruszać
+diffuse = rozproszony / rozpraszać
+drinker = osoba pijąca / pijak
+farmhouse = dom w gospodarstwie
+overpower = obezwładnić / pokonać
+-affidavit
+elongate = wydłużać
+rework = przerobić / przepracować
+prune = przycinać (gałęzie) / suszona śliwka
+lipid = lipid / tłuszcz
+mediator = mediator / pośrednik
+sensibility = wrażliwość
+endow = obdarzyć / wyposażyć (w środki)
+solidify = zestalić się / umocnić
+embarrass = zawstydzić / wprawić w zakłopotanie
+blatant = rażący / jawny
+candid = szczery / otwarty
+glitch = usterka / błąd (systemu)
+imperfect = niedoskonały
+implicit = domniemany / ukryty
+insensitive = nieczuły / nietaktowny
+-mara
+oppressive = uciążliwy / opresyjny
+patronage = patronat / mecenat
+shaky = drżący / chwiejny
+stout = tęgi / mocne piwo
+tentative = wstępny / niepewny
+-wah
+prod = szturchnąć / ponaglać
+-coo
+-nay
+abnormality = nieprawidłowość / anomalia
+picket = pikieta / sztacheta
+redo = zrobić ponownie / przerobić
+clinician = lekarz (klinicysta)
+-bender
+commune = wspólnota / komuna
+elicit = wywołać (reakcję) / wydobyć
+hem = obrąbek / rąbek
+registrar = urzędnik stanu cywilnego / rejestrator
+evergreen = zimozielony / ponadczasowy
+ferment = fermentować
+-bullock
+magnify = powiększać / wyolbrzymiać
+ramble = wędrować / pleść (gadać)
+wane = słabnąć / zanikać
+flicker = migotać / migotanie
+artificially = sztucznie
+barring = z wyjątkiem / o ile nie będzie
+duly = należycie / w terminie
+frenzy = szał / szaleństwo
+insistence = nacisk / naleganie
+purposely = celowo / umyślnie
+rematch = rewanż
+restrained = powściągliwy / opanowany
+-roe
+rubble = gruz
+vaginal = pochwowy
+viability = opłacalność / wykonalność
+winged = skrzydlaty
+yikes = ojej
+amaze = zadziwić / zdumieć
+scour = przeszukać / wyszorować
+tonic = tonik
+ravage = spustoszyć / zniszczyć
+clutter = bałagan / zagracać
+cockroach = karaluch
+tenor = tenor / ton (wypowiedzi)
+stutter = jąkać się / jąkanie
+dismay = konsternacja / przerażenie
+swoop = spaść (jak jastrząb) / nalot
+directorate = dyrekcja
+hanger = wieszak
+demonstrator = demonstrant
+adjourn = odroczyć (posiedzenie)
+-regal
+burrito = burrito
+ancestral = rodowy / po przodkach
+bleak = ponury / posępny
+-chow
+chubby = pulchny / pyzaty
+disbelief = niedowierzanie
+horrendous = okropny / przerażający
+petite = drobny (o kobiecie)
+posterior = tylny
+stale = czerstwy / nieświeży
+stringent = rygorystyczny / surowy
+-trey
+edgy = nerwowy / awangardowy
+overshadow = przyćmić / rzucać cień
+parlor = salon
+dole = zasiłek (dla bezrobotnych)
+realtor = pośrednik nieruchomości
+manifold = różnorodny / kolektor
+-collier
+enrage = rozwścieczyć
+brokerage = pośrednictwo / dom maklerski
+barrage = zapora ogniowa / nawał
+turnaround = zwrot / przełom
+misplace = zapodziać / zgubić
+elective = fakultatywny / zajęcia do wyboru
+wail = lament / zawodzić
+buzzer = brzęczyk / dzwonek
+deliberation = obrady / rozwaga
+-blanc
+compliant = zgodny (z przepisami) / uległy
+dealership = salon samochodowy
+unbelievably = niewiarygodnie
+untouched = nietknięty
+voodoo = wudu
+flutter = trzepotać / trzepot
+hardwood = twarde drewno
+transient = przejściowy / przemijający
+dresser = komoda / toaletka
+ailment = dolegliwość
+antic > antics
+antics = wygłupy
+furnish = umeblować / dostarczyć
+jog = biegać (dla zdrowia) / trucht
+-truss
+deviate = odbiegać / zbaczać
+slant = pochylenie / nachylać się
+ingest = połknąć / spożyć
+gritty = surowy (realistyczny) / piaszczysty
+dwindle = maleć / kurczyć się
+spout = dziobek / tryskać
+-cleave
+-locus
+-bop
+blunder = gafa / poważny błąd
+cherished = ukochany / drogi
+collegiate = uczelniany / akademicki
+evasion = uchylanie się / unikanie
+goo = maź / breja
+insightful = wnikliwy
+-levin
+prominently = w widocznym miejscu / wyraźnie
+prudent = roztropny / rozważny
+reputable = renomowany / cieszący się uznaniem
+-sprung
+untrue = nieprawdziwy
+vitality = witalność / żywotność
+napkin = serwetka
+lefty = mańkut / lewak
+scold = skarcić / łajać
+boar = dzik / knur
+gall = czelność / żółć
+instill = wpajać / zaszczepić
+supersede = zastąpić / wyprzeć
+chopper = helikopter (potocznie) / tasak
+shudder = wzdrygnąć się / dreszcz
+wilt = więdnąć
+resend = wysłać ponownie
+redundancy = zwolnienie (z pracy) / nadmiarowość
+attribution = przypisanie (autorstwa) / atrybucja
+farmland = pole uprawne / grunty rolne
+-douche
+condone = przyzwalać / akceptować (zło)
+trample = deptać / stratować
+snipe = strzelać z ukrycia
+abandonment = porzucenie
+extravagant = rozrzutny / ekstrawagancki
+familiarity = znajomość (czegoś) / poufałość
+-greenwood
+heartfelt = szczery / serdeczny
+incorporation = włączenie / założenie spółki
+# --- słowa niepotwierdzone przez słownik polsko-angielski, przejrzane ręcznie ---
+find = znajdować / znaleźć
+win = wygrywać / zwyciężać / wygrana
+control = kontrola / kontrolować / sterować
+general = ogólny / generał
+early = wczesny / wcześnie
+single = pojedynczy / singiel / wolny (stan)
+drug = narkotyk / lek
+district = dzielnica / okręg
+female = kobieta / żeński / samica
+spot = miejsce / plama / zauważyć
+handle = uchwyt / klamka / radzić sobie (z czymś)
+app = aplikacja
+trial = proces (sądowy) / próba
+load = ładunek / ładować
+plane = samolot / płaszczyzna
+label = etykieta / metka
+vice = nałóg / wada
+chip = chip / frytka / odprysk
+dumb = głupi / niemy
+convert = przekształcić / zamienić / nawrócić
+retail = handel detaliczny / detal
+reverse = odwrotny / cofać / odwrócić
+connected = połączony / powiązany
+minor = niewielki / nieletni
+tag = metka / znacznik / berek
+bat = nietoperz / kij (bejsbolowy)
+establishment = placówka / założenie
+hanging > hang
+gross = obrzydliwy / brutto
+resort = kurort / uciekać się (do)
+pin = szpilka / przypinka / przypiąć
+uncle = wujek / stryj
+horror = horror / przerażenie / groza
+amendment = poprawka / nowelizacja
+carrier = przewoźnik / nosiciel
+fishing = wędkarstwo / rybołówstwo
+rapid = szybki / gwałtowny
+collapse = zawalić się / runąć / upadek
+yield = plon / ustępować
+beating > beat
+drill = wiertarka / wiertło / ćwiczenie
+brush = szczotka / szczotkować / pędzel
+stamp = znaczek (pocztowy) / pieczątka
+pit = dół / jama / pestka
+remote = odległy / zdalny / pilot (do telewizora)
+dealer = sprzedawca / diler
+screw = śruba / wkręt / wkręcić
+variation = odmiana / zmienność / wariacja
+progressive = postępowy / stopniowy
+merely = jedynie / tylko
+epic = epicki / epos
+assignment = zadanie / przydział
+bee = pszczoła
+sole = jedyny / podeszwa
+feedback = informacja zwrotna / opinia
+nursing = pielęgniarstwo
+burst = pęknąć / wybuchnąć
+conversion = konwersja / zamiana / nawrócenie
+loser = przegrany / nieudacznik
+abstract = abstrakcyjny / streszczenie
+wireless = bezprzewodowy
+fabric = tkanina / materiał
+fitting = przymiarka / odpowiedni
+keen = chętny / zapalony
+withdrawal = wycofanie / wypłata (z konta)
+cannon = armata / działo
+poorly = słabo / kiepsko
+enhanced = ulepszony / wzmocniony
+comeback = powrót / riposta
+expertise = wiedza specjalistyczna / biegłość
+miserable = nieszczęśliwy / żałosny
+fried = smażony
+thanksgiving = Święto Dziękczynienia / dziękczynienie
+cannabis = konopie / marihuana
+depot = zajezdnia / skład / magazyn
+altitude = wysokość (nad poziomem morza)
+spotlight = reflektor / centrum uwagi
+inadequate = niewystarczający / nieodpowiedni
+doom = zguba / fatum
+excerpt = fragment / urywek
+firstly = po pierwsze
+advert = reklama / ogłoszenie
+mummy = mumia / mamusia
+rake = grabie / grabić
+entitlement = uprawnienie / prawo (do czegoś)
+atop = na szczycie / na wierzchu
+wildfire = pożar (lasu)
+incidentally = nawiasem mówiąc / przy okazji
+-sire
+login = logowanie / nazwa użytkownika
+thorough = dokładny / gruntowny
+advocate = zwolennik / orędownik / popierać
+amenity = udogodnienie
+terminal = terminal / końcowy
+tab = karta (w przeglądarce) / zakładka
+trap = pułapka / złapać w pułapkę
+wage = płaca / wynagrodzenie
+peer = rówieśnik
+consent = zgoda / zgodzić się
+yesterday = wczoraj
+expectation = oczekiwanie
+carriage = powóz / wagon
+diesel = diesel / olej napędowy
+scroll = przewijać / zwój
+utter = całkowity / wypowiedzieć
+blackout = przerwa w dostawie prądu / utrata przytomności
+foreman = brygadzista / majster
+-ling
+-shah
+-finch
+-heather
+-ford
+gravy = sos (pieczeniowy)
+bowl = miska / misa
+smell = zapach / pachnieć / wąchać
+recover = wyzdrowieć / odzyskać
+surgery = operacja / chirurgia
+desire = pragnienie / pragnąć
+swing = huśtać się / huśtawka
+log = kłoda / dziennik / zalogować
+rail = szyna / kolej / poręcz
+stable = stabilny / stajnia
+rough = szorstki / trudny / przybliżony
+exposed = odsłonięty / narażony
+recommendation = rekomendacja / zalecenie
+consistent = konsekwentny / spójny
+bid = oferta / licytować
+convenient = wygodny / dogodny
+welcome = witać / witamy / mile widziany
+blow = wiać / dmuchać / cios
+spread = rozprzestrzeniać się / rozłożyć / smarować
+square = kwadrat / plac / kwadratowy
+switch = przełącznik / przełączać / zamienić
+print = drukować / wydruk
+core = rdzeń / jądro / istota
+rent = czynsz / wynajmować
+shake = trząść / potrząsać
+hang = wisieć / powiesić
+service = usługa / obsługa / serwis
+plan = plan / planować
+problem = problem / kłopot
+test = test / testować / sprawdzian
+partner = partner / partnerka
+hard = trudny / twardy / ciężko
+sense = zmysł / sens / wyczuwać
+cool = fajny / chłodny
+original = oryginalny / oryginał / pierwotny
+approach = podejście / zbliżać się
+professional = zawodowy / profesjonalny / zawodowiec
+fix = naprawić / naprawiać
+hurt = boleć / zranić
+roll = toczyć / bułka / rolka
+imagine = wyobrażać sobie
+commercial = reklama / komercyjny / handlowy
+attend = uczęszczać / brać udział
+annual = roczny / coroczny
+resident = mieszkaniec / rezydent
+audience = publiczność / widownia
+platform = platforma / peron
+transport = transport / przewozić
+studio = studio / kawalerka
+reserve = rezerwa / rezerwować
+nuclear = jądrowy / nuklearny
+terror = terror / przerażenie
+hop = podskakiwać / chmiel
+podcast = podcast
+front = przód / front
+# --- słowa niepotwierdzone przez słownik polsko-angielski, przejrzane ręcznie ---
+-kong
+-sen
+-mel
+-kris
+-hogan
+-sic
+-baba
+-dalton
+-ala
+-franklin
+-weber
+-noir
+-moe
+-chi
+-tri
+-hmm
+-tor
+-ole
+-marlin
+-kappa
+-huh
+-psi
+-pi
+swap = zamienić / zamiana
+# --- słowa niepotwierdzone przez słownik polsko-angielski, przejrzane ręcznie ---
+resulting = wynikający / powstały
+classified = tajny / sklasyfikowany
+implied = domniemany / sugerowany
+laden = obładowany
+clippers = maszynka do strzyżenia / cążki
+plumbing = hydraulika / instalacja wodna
+-paolo
+playable = nadający się do gry
+-shitting
+-vid
+weakening > weaken
+goggle > goggles
+goggles = gogle
+treble = potrójny / soprany (w dźwięku)
+meek = potulny / łagodny
+stoop = schylać się / zniżyć się
+sadden = zasmucić
+pricey = drogi / kosztowny
+carcass = padlina / tusza
+sufferer = osoba cierpiąca (na chorobę)
+curtail = ograniczyć / skrócić
+visitation = odwiedziny / widzenie (z dzieckiem)
+snippet = fragment / urywek
+illiterate = analfabeta / niepiśmienny
+rearrange = przestawić / zmienić układ
+-ordinate
+devolve = przekazywać (uprawnienia)
+fudge = krówka (cukierek)
+allure = urok / powab
+-burr
+likeness = podobieństwo / podobizna
+-leach
+blight = zaraza / plaga
+orb = kula
+aft = na rufie
+brilliance = błyskotliwość / blask
+correctness = poprawność
+dentistry = stomatologia
+gloomy = ponury / mroczny
+horseback = grzbiet konia / konno
+intermittent = przerywany / sporadyczny
+melancholy = melancholia / melancholijny
+negligible = znikomy / nieistotny
+-pascal
+reborn = odrodzony
+stamina = wytrzymałość / kondycja
+subconscious = podświadomość / podświadomy
+vigorously = energicznie / stanowczo
+visibly = widocznie / wyraźnie
+annoyance = irytacja / uciążliwość
+screech = pisk / piszczeć
+streamline = usprawnić
+gleam = błyszczeć / błysk
+conduit = kanał / przewód
+remand = areszt tymczasowy
+reschedule = przełożyć (termin)
+snare = sidła / pułapka
+mailbox = skrzynka pocztowa
+befriend = zaprzyjaźnić się
+-git
+crackdown = rozprawa (z kimś) / zaostrzenie kontroli
+intermediary = pośrednik
+irregularity = nieprawidłowość / nieregularność
+unearth = odkryć / wykopać
+-sharif
+-oriole
+depose = obalić / odwołać
+countryman = rodak

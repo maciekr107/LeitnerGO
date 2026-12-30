@@ -123,7 +123,10 @@ def pick(by_pos):
 
 def tidy(word, tr, back):
     """Zostawia dodatkowe znaczenia tylko wtedy, gdy słownik polsko-angielski je potwierdza."""
-    sure = [t for t in tr if word in back.get(t.lower(), ()) and t.lower() != word]
+    def same(t):  # „trap” to po polsku co innego, ale „problem” to po prostu problem
+        return t.lower() == word and zipf_frequency(t, "pl") < 3.8
+
+    sure = [t for t in tr if word in back.get(t.lower(), ()) and not same(t)]
     if not sure:
         return tr[:2]
     rest = [t for t in tr if t not in sure and t.lower() != word and zipf_frequency(t, "pl") >= 3.6]
