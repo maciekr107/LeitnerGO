@@ -1,0 +1,233 @@
+// Metoda Leitnera: czyste reguły, bez ekranu i bez bazy danych.
+//
+// Źródła: S. Leitner, „So lernt man lernen” (1972); opis algorytmu w niemieckiej Wikipedii
+// (hasło „Lernkartei”) i instrukcja wb-web.de. Skrót reguł jest w SPEC.md.
+
+export const PACK_SIZE = 500;
+/** Fiszka przeszła wszystkie pięć przegródek i wyszła z pudełka. */
+export const LEARNED = 6;
+/** Co ile dni wraca fiszka z danej przegródki (indeks = numer przegródki). */
+export const INTERVALS = [0, 1, 2, 4, 7, 14] as const;
+/** Ile innych fiszek dzieli pomyłkę od ponownego pytania w tej samej nauce. */
+export const REPEAT_GAP = 4;
+
+export type Mode = 'pl-en' | 'listen' | 'en-pl';
+export type Accent = 'en-GB' | 'en-US';
+export type Settings = {
+  newPerDay: number;
+  mode: Mode;
+  accent: Accent;
+  passPercent: number;
+  autoplay: boolean;
+};
+/** box: 1-5 albo LEARNED. seen: czy fiszka była już choć raz pokazana. */
+export type Card = { box: number; due: number; seen: boolean; ok: number; bad: number };
+/** fresh: nowe słowa, których jeszcze nie znałeś; to nauka, a nie pomyłka. */
+export type Day = { ok: number; bad: number; fresh: number };
+export type State = {
+  settings: Settings;
+  cards: Record<string, Card>;
+  days: Record<number, Day>;
+  /** Ile nowych fiszek przypada na dany dzień; pilnuje dziennego limitu. */
+  dealt: { day: number; count: number };
+  unlocked: number;
+  edits: Record<string, string[]>;
+};
+export type HasEn = { en: string };
+
+export const DEFAULT_SETTINGS: Settings = {
+  newPerDay: 20,
+  mode: 'pl-en',
+  accent: 'en-GB',
+  passPercent: 90,
+  autoplay: true,
+};
+
+export function emptyState(): State {
+  return {
+    settings: { ...DEFAULT_SETTINGS },
+    cards: {},
+    days: {},
+    dealt: { day: 0, count: 0 },
+    unlocked: 1,
+    edits: {},
+  };
+}
+
+/** Numer dnia w czasie lokalnym: powtórki przeskakują o północy użytkownika. */
+export function dayNumber(date = new Date()): number {
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+}
+
+/** Każda nowa fiszka zaczyna w przegródce 1. */
+export function newCard(today: number): Card {
+  return { box: 1, due: today, seen: false, ok: 0, bad: 0 };
+}
+
+/**
+ * Jedyna droga między przegródkami. Znana za pierwszym pokazaniem: dokładnie jedna dalej,
+ * a z piątej poza pudełko. Nieznana: z każdej przegródki do pierwszej, na jutro.
+ */
+export function review(card: Card, known: boolean, today: number): Card {
+  if (!known) {
+    return { ...card, box: 1, due: today + INTERVALS[1], seen: true, bad: card.bad + (card.seen ? 1 : 0) };
+  }
+  const box = Math.min(card.box + 1, LEARNED);
+  const due = box === LEARNED ? 0 : today + INTERVALS[box];
+  return { ...card, box, due, seen: true, ok: card.ok + 1 };
+}
+
+export const isDue = (card: Card | undefined, today: number): boolean =>
+  card !== undefined && card.box !== LEARNED && card.due <= today;
+
+// --- pakiety po 500 słów ---
+
+export const packCount = (words: readonly HasEn[]) => Math.ceil(words.length / PACK_SIZE);
+export const packWords = <W extends HasEn>(words: readonly W[], pack: number): W[] =>
+  words.slice((pack - 1) * PACK_SIZE, pack * PACK_SIZE);
+
+export type PackStats = {
+  size: number;
+  /** [jeszcze poza pudełkiem, przegródki 1-5, nauczone] */
+  boxes: number[];
+  /** Ile procent słów doszło do przegródki 5 albo już z niej wyszło. */
+  percent: number;
+};
+
+export function packStats(words: readonly HasEn[], cards: State['cards'], pack: number): PackStats {
+  const list = packWords(words, pack);
+  const boxes = [0, 0, 0, 0, 0, 0, 0];
+  for (const w of list) boxes[cards[w.en]?.box ?? 0]++;
+  const done = boxes[5] + boxes[LEARNED];
+  return { size: list.length, boxes, percent: list.length ? (done / list.length) * 100 : 0 };
+}
+
+/** Ile słów brakuje do zaliczenia pakietu. */
+export function missingToPass(s: PackStats, passPercent: number): number {
+  return Math.max(0, Math.ceil((s.size * passPercent) / 100) - s.boxes[5] - s.boxes[LEARNED]);
+}
+
+/** Najdalszy otwarty pakiet. Raz otwarty nie zamyka się po pomyłce. */
+export function unlockedPack(words: readonly HasEn[], state: State): number {
+  let pack = state.unlocked;
+  while (
+    pack < packCount(words) &&
+    missingToPass(packStats(words, state.cards, pack), state.settings.passPercent) === 0
+  ) {
+    pack++;
+  }
+  return pack;
+}
+
+// --- dzienna porcja ---
+
+/**
+ * Dokłada do przegródki 1 dzisiejszą porcję nowych fiszek, od najczęstszych słów.
+ * Nietknięte nowe z poprzednich dni wliczają się do porcji, więc po przerwie nie ma zaległości.
+ */
+export function dealNew(words: readonly HasEn[], state: State, today: number): State {
+  let { dealt } = state;
+  if (dealt.day !== today) {
+    const waiting = Object.values(state.cards).filter((c) => !c.seen).length;
+    dealt = { day: today, count: waiting };
+  }
+  const room = state.settings.newPerDay - dealt.count;
+  const fresh: string[] = [];
+  if (room > 0) {
+    for (const w of words.slice(0, state.unlocked * PACK_SIZE)) {
+      if (fresh.length === room) break;
+      if (!state.cards[w.en]) fresh.push(w.en);
+    }
+  }
+  if (!fresh.length && dealt === state.dealt) return state;
+  const cards = { ...state.cards };
+  for (const en of fresh) cards[en] = newCard(today);
+  return { ...state, cards, dealt: { day: today, count: dealt.count + fresh.length } };
+}
+
+/** Fiszki na dziś: powtórki od najbardziej zaległych, a nowe równo między nimi. */
+export function todayQueue<W extends HasEn>(words: readonly W[], state: State, today: number): W[] {
+  const due = words.filter((w) => isDue(state.cards[w.en], today));
+  const fresh = due.filter((w) => !state.cards[w.en].seen);
+  const old = due
+    .filter((w) => state.cards[w.en].seen)
+    .sort((a, b) => {
+      const x = state.cards[a.en];
+      const y = state.cards[b.en];
+      return x.due - y.due || x.box - y.box;
+    });
+  if (!old.length || !fresh.length) return [...old, ...fresh];
+  const out: W[] = [];
+  const total = due.length;
+  let f = 0;
+  let o = 0;
+  for (let i = 0; i < total; i++) {
+    // Nowa wchodzi wtedy, gdy udział nowych zostaje w tyle za resztą kolejki.
+    if (o >= old.length || (f < fresh.length && (f + 1) / fresh.length <= (i + 1) / total)) {
+      out.push(fresh[f++]);
+    } else {
+      out.push(old[o++]);
+    }
+  }
+  return out;
+}
+
+/** Wkłada fiszkę z powrotem do kolejki, kilka miejsc dalej. */
+export function requeue<T>(queue: readonly T[], item: T, gap = REPEAT_GAP): T[] {
+  const at = Math.min(gap, queue.length);
+  return [...queue.slice(0, at), item, ...queue.slice(at)];
+}
+
+// --- odpowiedź ---
+
+/** Zapisuje odpowiedź na pierwsze dzisiejsze pokazanie fiszki. */
+export function answer(
+  words: readonly HasEn[],
+  state: State,
+  en: string,
+  known: boolean,
+  today: number,
+): State {
+  const card = state.cards[en];
+  if (!isDue(card, today)) return state;
+  const day = state.days[today] ?? { ok: 0, bad: 0, fresh: 0 };
+  const field = known ? 'ok' : card.seen ? 'bad' : 'fresh';
+  const next: State = {
+    ...state,
+    cards: { ...state.cards, [en]: review(card, known, today) },
+    days: { ...state.days, [today]: { ...day, [field]: day[field] + 1 } },
+  };
+  return { ...next, unlocked: unlockedPack(words, next) };
+}
+
+// --- statystyki ---
+
+/** Dni nauki z rzędu. Dzisiejszy brak nie przerywa serii, bo dzień jeszcze trwa. */
+export function streak(days: State['days'], today: number): number {
+  const active = (d: number) => days[d] !== undefined && days[d].ok + days[d].bad + days[d].fresh > 0;
+  let d = active(today) ? today : today - 1;
+  let n = 0;
+  while (active(d)) {
+    n++;
+    d--;
+  }
+  return n;
+}
+
+/** Ile fiszek z każdej przegródki jest na dziś i ile leży w niej razem. */
+export function boxCounts(cards: State['cards'], today: number) {
+  const all = [0, 0, 0, 0, 0, 0, 0];
+  const due = [0, 0, 0, 0, 0, 0, 0];
+  for (const c of Object.values(cards)) {
+    all[c.box]++;
+    if (isDue(c, today)) due[c.box]++;
+  }
+  return { all, due };
+}
+
+/** Za ile dni wypada najbliższa powtórka; null, gdy w pudełku nic nie ma. */
+export function nextReviewIn(cards: State['cards'], today: number): number | null {
+  let min = Infinity;
+  for (const c of Object.values(cards)) if (c.box !== LEARNED) min = Math.min(min, c.due);
+  return Number.isFinite(min) ? Math.max(0, min - today) : null;
+}

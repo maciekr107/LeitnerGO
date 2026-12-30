@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import * as L from './leitner.ts';
+
+const many = (n: number) => Array.from({ length: n }, (_, i) => ({ en: `w${i}` }));
+const card = (box: number, due = 0, seen = true): L.Card => ({ box, due, seen, ok: 0, bad: 0 });
+
+test('nowa fiszka zaczyna w przegródce 1 i jest na dziś', () => {
+  assert.deepEqual(L.newCard(100), { box: 1, due: 100, seen: false, ok: 0, bad: 0 });
+});
+
+test('dobra odpowiedź przesuwa dokładnie o jedną przegródkę, z przerwami 2, 4, 7 i 14 dni', () => {
+  let c = L.newCard(100);
+  const path: number[][] = [];
+  for (let i = 0; i < 4; i++) {
+    const day = c.due;
+    c = L.review(c, true, day);
+    path.push([c.box, c.due - day]);
+  }
+  assert.deepEqual(path, [[2, 2], [3, 4], [4, 7], [5, 14]]);
+});
+
+test('słowo znane od pierwszego razu trafia do przegródki 2, nie do 5', () => {
+  assert.equal(L.review(L.newCard(1), true, 1).box, 2);
+});
+
+test('dobra odpowiedź w przegródce 5 kończy naukę: fiszka wychodzi z pudełka', () => {
+  const c = L.review(card(5, 50), true, 50);
+  assert.equal(c.box, L.LEARNED);
+  assert.equal(L.isDue(c, 9999), false);
+});
+
+test('pomyłka z każdej przegródki cofa do pierwszej, na jutro', () => {
+  for (let box = 1; box <= 5; box++) {
+    const c = L.review(card(box, 50), false, 50);
+    assert.deepEqual([c.box, c.due, c.bad], [1, 51, 1]);
+  }
+});
+
+test('przez rok losowych odpowiedzi fiszka nigdy nie przeskakuje przegródki', () => {
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const words = many(300);
+  let s: L.State = { ...L.emptyState(), settings: { ...L.DEFAULT_SETTINGS, newPerDay: 10 } };
+  for (let day = 1; day <= 365; day++) {
+    s = L.dealNew(words, s, day);
+    for (const w of L.todayQueue(words, s, day)) {
+      const before = s.cards[w.en];
+      const known = random() < 0.8;
+      s = L.answer(words, s, w.en, known, day);
+      const after = s.cards[w.en];
+      assert.equal(after.box, known ? before.box + 1 : 1);
+      // Druga odpowiedź tego samego dnia niczego nie zmienia.
+      assert.equal(L.answer(words, s, w.en, true, day), s);
+    }
+    assert.equal(L.todayQueue(words, s, day).length, 0);
+  }
+  assert.ok(Object.values(s.cards).filter((c) => c.box === L.LEARNED).length > 200);
+});
+
+test('dzienna porcja nowych: od najczęstszych słów, do limitu, raz dziennie', () => {
+  const words = many(1000);
+  let s = L.dealNew(words, L.emptyState(), 10);
+  assert.deepEqual(Object.keys(s.cards).slice(0, 2), ['w0', 'w1']);
+  assert.equal(Object.keys(s.cards).length, 20);
+  assert.equal(L.dealNew(words, s, 10), s);
+  // Nietknięte nowe nie narastają przez kolejne dni.
+  s = L.dealNew(words, s, 14);
+  assert.equal(Object.keys(s.cards).length, 20);
+  s = L.answer(words, s, 'w0', true, 14);
+  assert.equal(Object.keys(L.dealNew(words, s, 14).cards).length, 20);
+  assert.equal(Object.keys(L.dealNew(words, s, 15).cards).length, 21);
+});
+
+test('podniesienie limitu dokłada fiszki jeszcze tego samego dnia', () => {
+  const words = many(100);
+  let s = L.dealNew(words, L.emptyState(), 1);
+  s = L.dealNew(words, { ...s, settings: { ...s.settings, newPerDay: 30 } }, 1);
+  assert.equal(Object.keys(s.cards).length, 30);
+  s = L.dealNew(words, { ...s, settings: { ...s.settings, newPerDay: 0 } }, 2);
+  assert.equal(Object.keys(s.cards).length, 30);
+});
+
+test('nowe słowa pochodzą tylko z otwartych pakietów', () => {
+  const s = { ...L.emptyState(), settings: { ...L.DEFAULT_SETTINGS, newPerDay: 2000 } };
+  assert.equal(Object.keys(L.dealNew(many(1500), s, 1).cards).length, 500);
+  assert.equal(Object.keys(L.dealNew(many(1500), { ...s, unlocked: 2 }, 1).cards).length, 1000);
+});
+
+test('kolejka: zaległe najpierw, nowe równo między nimi, bez fiszek na później', () => {
+  const words = many(9);
+  const cards: L.State['cards'] = {
+    w0: card(2, 10), w1: card(3, 8), w2: card(1, 11), w3: card(1, 10), w4: card(5, 9),
+    w5: L.newCard(10), w6: L.newCard(10), w7: { ...card(L.LEARNED), due: 0 },
+  };
+  const q = L.todayQueue(words, { ...L.emptyState(), cards }, 10).map((w) => w.en);
+  assert.deepEqual(q.filter((x) => x !== 'w5' && x !== 'w6'), ['w1', 'w4', 'w3', 'w0']);
+  assert.equal(q.length, 6);
+  assert.deepEqual([q.indexOf('w5'), q.indexOf('w6')], [2, 5]);
+});
+
+test('pakiet otwiera się po progu (przegródka 5 i nauczone) i nie zamyka po pomyłce', () => {
+  const words = many(1000);
+  let s = L.emptyState();
+  for (let i = 0; i < 448; i++) s.cards[`w${i}`] = card(i % 2 ? 5 : L.LEARNED);
+  s.cards.w448 = card(4, 1);
+  s.cards.w449 = card(4, 1);
+  s = L.answer(words, s, 'w448', true, 1);
+  assert.equal(s.unlocked, 1);
+  s = L.answer(words, s, 'w449', true, 1);
+  assert.equal(s.unlocked, 2);
+  s = L.answer(words, s, 'w1', false, 1);
+  assert.equal(s.unlocked, 2);
+});
+
+test('pomyłka wraca w tej samej nauce po kilku fiszkach', () => {
+  assert.deepEqual(L.requeue([1, 2, 3, 4, 5], 9), [1, 2, 3, 4, 9, 5]);
+  assert.deepEqual(L.requeue([1], 9), [1, 9]);
+});
+
+test('seria dni: dziś jeszcze bez nauki nie zeruje', () => {
+  const d = { 8: { ok: 1, bad: 0, fresh: 0 }, 9: { ok: 0, bad: 0, fresh: 2 } };
+  assert.equal(L.streak(d, 10), 2);
+  assert.equal(L.streak(d, 11), 0);
+  assert.equal(L.streak({ ...d, 10: { ok: 0, bad: 1, fresh: 0 } }, 10), 3);
+});
+
+test('numer dnia zmienia się o lokalnej północy, także przy zmianie czasu', () => {
+  const a = L.dayNumber(new Date(2026, 9, 25, 0, 0, 1));
+  assert.equal(L.dayNumber(new Date(2026, 9, 25, 23, 59)), a);
+  assert.equal(L.dayNumber(new Date(2026, 9, 26, 0, 0, 1)), a + 1);
+});
+
+test('nieznane nowe słowo to nauka, a nie pomyłka', () => {
+  const words = many(3);
+  let s = L.dealNew(words, L.emptyState(), 1);
+  s = L.answer(words, s, 'w0', false, 1);
+  assert.deepEqual(s.days[1], { ok: 0, bad: 0, fresh: 1 });
+  assert.deepEqual([s.cards.w0.box, s.cards.w0.due, s.cards.w0.bad], [1, 2, 0]);
+  s = L.answer(words, s, 'w0', false, 2);
+  assert.deepEqual(s.days[2], { ok: 0, bad: 1, fresh: 0 });
+  assert.equal(s.cards.w0.bad, 1);
+});
+
+test('liczniki przegródek i najbliższa powtórka', () => {
+  const cards = { a: card(1, 5), b: card(2, 8), c: card(L.LEARNED), d: card(2, 4) };
+  assert.deepEqual(L.boxCounts(cards, 5), { all: [0, 1, 2, 0, 0, 0, 1], due: [0, 1, 1, 0, 0, 0, 0] });
+  assert.equal(L.nextReviewIn({ b: card(2, 8) }, 5), 3);
+  assert.equal(L.nextReviewIn({ c: card(L.LEARNED) }, 5), null);
+});

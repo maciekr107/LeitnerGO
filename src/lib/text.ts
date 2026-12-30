@@ -1,0 +1,29 @@
+// Polskie odmiany i daty.
+
+const nf = new Intl.NumberFormat('pl-PL');
+export const num = (n: number) => nf.format(n);
+
+export function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const d = n % 10;
+  const t = n % 100;
+  return d >= 2 && d <= 4 && (t < 12 || t > 14) ? few : many;
+}
+export const cardsN = (n: number) => `${num(n)} ${plural(n, 'fiszka', 'fiszki', 'fiszek')}`;
+export const wordsN = (n: number) => `${num(n)} ${plural(n, 'słowo', 'słowa', 'słów')}`;
+export const daysN = (n: number) => `${num(n)} ${plural(n, 'dzień', 'dni', 'dni')}`;
+
+/** Jak często powtarza się fiszki z danej przegródki (indeks = numer). */
+export const EVERY = ['', 'codziennie', 'co 2 dni', 'co 4 dni', 'co tydzień', 'co 2 tygodnie'];
+
+export function inDays(n: number): string {
+  if (n <= 0) return 'dziś';
+  if (n === 1) return 'jutro';
+  if (n === 7) return 'za tydzień';
+  if (n === 14) return 'za 2 tygodnie';
+  return `za ${daysN(n)}`;
+}
+
+export function dayLabel(day: number): string {
+  return new Date(day * 864e5).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}

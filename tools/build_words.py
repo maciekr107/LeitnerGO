@@ -51,7 +51,7 @@ def polish_weight(t, word, back):
     """Rzadkie polskie słowa (gędźba) spadają, potwierdzone w drugą stronę rosną."""
     z = min(zipf_frequency(x, "pl") for x in re.findall(r"[^\W\d_]+", t) or [""])
     w = 0.15 if z < 1.5 else 0.4 if z < 2.3 else 0.8 if z < 3 else 1
-    return w * (1.5 if word in back.get(t.lower(), ()) else 1)
+    return w * (2 if word in back.get(t.lower(), ()) else 1)
 
 
 def load_back(path):
@@ -95,7 +95,7 @@ def load_dictionary(path, back):
         key = word.lower()
         for i, t in enumerate(tlist.split(" | ")):
             t = re.sub(r"\s*\([^)]*\)|\s*\[[^\]]*\]", "", t).strip(" ,;")
-            if not t or len(t) > 40 or re.search(r"[^\w\s\-'?!,.]|\d", t):
+            if not t or len(t) > 32 or t.count(" ") > 3 or re.search(r"[^\w\s\-]|\d", t):
                 continue
             # kolejne odpowiedniki w tym samym znaczeniu ważą mniej
             trans[key][pos][t] += float(score) / (1 + i) * polish_weight(t, key, back)
@@ -121,14 +121,23 @@ def pick(by_pos):
     return order[0], out[:MAX_SENSES]
 
 
+def tidy(word, tr, back):
+    """Zostawia dodatkowe znaczenia tylko wtedy, gdy słownik polsko-angielski je potwierdza."""
+    sure = [t for t in tr if word in back.get(t.lower(), ()) and t.lower() != word]
+    if not sure:
+        return tr[:2]
+    rest = [t for t in tr if t not in sure and t.lower() != word and zipf_frequency(t, "pl") >= 3.6]
+    return (sure + rest)[:3]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data", type=Path)
     ap.add_argument("--review", type=Path)
     args = ap.parse_args()
     override, exclude, keep, merge, capitalize = load_curated()
-    trans, gloss, proper = load_dictionary(
-        args.data / "en-pl.sqlite3", load_back(args.data / "pl-en.sqlite3"))
+    back = load_back(args.data / "pl-en.sqlite3")
+    trans, gloss, proper = load_dictionary(args.data / "en-pl.sqlite3", back)
     lemmas = load_lemmas(args.data / "lemmatization-en.txt")
     us, uk = load_ipa(args.data / "en_US.txt"), load_ipa(args.data / "en_UK.txt")
 
@@ -174,6 +183,7 @@ def main():
             if not got:
                 continue
             pos, tr = got
+            tr = tidy(w, tr, back)
             if w in proper and w not in keep and max(trans[w][pos].values()) < 60:
                 continue
         words.append({
@@ -187,12 +197,15 @@ def main():
     rows = [[x["w"], x["t"], x["p"], x["i"], x["u"] if x["u"] != x["i"] else "",
              x["g"], x["f"]] for x in words]
     body = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)
-    (ROOT / "app/data/words.json").write_text(f"[\n{body}\n]\n", "utf8", newline="\n")
+    (ROOT / "src/data/words.json").write_text(f"[\n{body}\n]\n", "utf8", newline="\n")
     print(len(rows), "słów; bez wymowy:", sum(not r[3] for r in rows),
           "; ostatnie:", rows[-1][0], rows[-1][6])
     if args.review:
-        args.review.write_text("\n".join(
-            f"{r[0]}={'/'.join(r[1])}{'^' if r[0].lower() in proper else ''}" for r in rows), "utf8")
+        # Do ręcznego przeglądu: słowa, których pierwszego tłumaczenia nic nie potwierdza.
+        doubtful = [r for r in rows if r[0].lower() not in override
+                    and not (r[0].lower() in back.get(r[1][0].lower(), ()) and zipf_frequency(r[1][0], "pl") >= 2.6)]
+        args.review.write_text("\n".join(f"{r[0]}={'/'.join(r[1])}" for r in doubtful), "utf8")
+        print("do przeglądu:", len(doubtful))
 
 
 if __name__ == "__main__":
