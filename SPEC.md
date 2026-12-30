@@ -20,7 +20,7 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych.
 5. **Pomyłka wraca w tej samej sesji** po 4 fiszkach, dla utrwalenia. Nie zmienia to przegródki.
 6. **Synonim nie jest pomyłką** (large zamiast big): aplikacja podaje pierwszą literę i pyta dalej. „Zalicz mimo to” działa, gdy brakuje tłumaczenia w bazie.
 7. **Odmiany to jedno hasło** (went, going → go), a ich częstości się sumują.
-8. **Tłumaczenia:** około 550 słów, głównie z pierwszych 4000 miejsc, poprawiono ręcznie. Reszta jest wybrana automatycznie ze słownika i może mieć błędy; w aplikacji można je poprawić.
+8. **Tłumaczenia:** około 750 słów, głównie z pierwszych 4000 miejsc, poprawiono ręcznie. Reszta jest wybrana automatycznie ze słownika i może mieć błędy; w aplikacji można je poprawić.
 9. **Bez bibliotek, konta i serwera.** Statyczna strona, dane w `localStorage`, kopia w pliku JSON. Wymowa z głosów systemowych.
 
 ## Architektura
