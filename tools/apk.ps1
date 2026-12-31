@@ -1,7 +1,7 @@
 # Buduje samodzielna aplikacje na Androida: powershell -ExecutionPolicy Bypass -File tools\apk.ps1
 # Narzedzia (JDK 17, Android SDK, NDK) leza w $Narzedzia. Budowa idzie w kopii projektu w $Kopia:
 # kompilator C++ nie radzi sobie ze sciezkami dluzszymi niz 260 znakow, wiec folder musi byc krotki.
-param([string]$Narzedzia = "$HOME\Android", [string]$Kopia = 'C:\lg')
+param([string]$Narzedzia = "$HOME\Android", [string]$Kopia = 'C:\lg', [string]$Procesory = 'arm64-v8a')
 $projekt = (Resolve-Path "$PSScriptRoot\..").Path
 $env:JAVA_HOME = "$Narzedzia\jdk-17"
 $env:ANDROID_HOME = "$Narzedzia\sdk"
@@ -22,7 +22,7 @@ try {
   if ($LASTEXITCODE) { throw 'prebuild sie nie udal.' }
   Set-Location android
   # Expo podnosi limit CMake do 1024 znakow; 240 kaze CMake skracac zbyt dlugie sciezki.
-  .\gradlew.bat :app:assembleRelease '-Pexpo.android.cmakeObjectPathMax=240' '-PreactNativeArchitectures=arm64-v8a' '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1g' --build-cache --console=plain
+  .\gradlew.bat :app:assembleRelease '-Pexpo.android.cmakeObjectPathMax=240' "-PreactNativeArchitectures=$Procesory" '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1g' --build-cache --console=plain
   if ($LASTEXITCODE) { throw 'Budowa sie nie udala.' }
 } finally { Pop-Location }
 New-Item -ItemType Directory -Force "$projekt\dist" | Out-Null

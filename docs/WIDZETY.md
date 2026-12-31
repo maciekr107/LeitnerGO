@@ -1,20 +1,24 @@
 # Widżety na Androida
 
-Wybrane pomysły, jeszcze niezrobione. Widżet działa tylko w aplikacji z APK, w Expo Go go nie będzie.
+Działają tylko w aplikacji z APK; Expo Go nie ma ich natywnej części. Dodaje się je z ekranu głównego: przytrzymaj puste miejsce → Widżety → LeitnerGO.
 
-## 1. Wystająca fiszka (duży)
+## Wystająca fiszka (4 × 3)
 
-Z pudełka na ekranie głównym wystaje fiszka z polskim znaczeniem. Angielskie słowo układa się z liter, bo Android nie pozwala pisać w widżecie.
+Polskie znaczenie i litery angielskiego słowa z dwiema zmyłkami. Litery stuka się po kolei, bo Android nie pozwala pisać w widżecie.
 
-- Na fiszce są litery słowa i dwie zmyłki. Litery stuka się po kolei.
-- Dobrze ułożona fiszka idzie do następnej przegródki. Po błędzie widać poprawne słowo, a fiszka wraca do przegródki 1. Potem wysuwa się następna.
-- Pod fiszką są przegródki z liczbami, takie same jak w aplikacji.
-- Propozycja: tylko fiszki z przegródek 1–3 i słowa do 7 liter (około 75% z pierwszych 3000). Wyższe przegródki sprawdza pisanie w aplikacji.
-- Ryzyko: opóźnienie po stuknięciu litery. `react-native-android-widget` uruchamia przy każdym dotknięciu zadanie w tle. Najpierw próba na telefonie, w razie czego ta część natywnie w Kotlinie.
+- Ułożone słowo przesuwa fiszkę o jedną przegródkę, zła litera cofa ją do przegródki 1. To zwykła odpowiedź przez `answer()`, liczona w statystykach.
+- Wynik widać chwilę, potem wysuwa się następna fiszka. „Dalej” robi to od razu.
+- Tylko przegródki 1–3 i słowa do 7 liter, bo układanie jest łatwiejsze niż pisanie. Gdy zostały już tylko inne fiszki, widżet odsyła do aplikacji.
+- Inaczej niż w nauce pomyłka nie wraca tego samego dnia: widać poprawne słowo, a sprawdzian jest jutro.
 
-## 2. Żywe pudełko (mały)
+## Żywe pudełko (2 × 2)
 
-Samo pudełko i napis „Czeka 12 fiszek” z prawdziwą liczbą na dziś. Przycisk „Zrób teraz” otwiera od razu naukę.
+„Czeka 12 fiszek” i przycisk „Zrób teraz”, który otwiera naukę. Pudełko ma cztery stopnie zapełnienia (do 3, do 9, do 19 i więcej fiszek na dziś), a po skończonej porcji jest zamknięte.
 
-- Fiszek w pudełku ubywa w miarę nauki. Po skończonej porcji wieczko jest zamknięte, a napis brzmi „Zrobione na dziś”; przycisk znika.
-- Do zrobienia: grafika zamkniętego pudełka, odświeżanie po nauce i o północy.
+## Jak to jest zrobione
+
+- Biblioteka `react-native-android-widget`. Rysuje Android, nie React: w `src/widgets` nie wolno używać haków, a na listach elementów nie może być `null` (błąd rysowania jest cichy, widżet zostaje pusty).
+- Reguły układania: `src/lib/letters.ts`. Obsługa stuknięć: `src/widgets/task.tsx`. Wygląd: `src/widgets/views.tsx`. Nazwy i rozmiary: `app.json`.
+- Gdy aplikacja działa, widżet odpowiada przez nią (`src/store/live.ts`), inaczej prosto przez bazę. Kolejka `exclusive()` pilnuje, żeby nie robiły tego naraz.
+- Aplikacja odświeża widżety przy wyjściu z niej, a Android sam co 30 minut, więc nowa porcja pojawia się najpóźniej pół godziny po północy.
+- Grafiki: `python tools/pudelko/widzet.py`. Podglądy na liście widżetów (`podglad-*.png`) to wycięte zrzuty ekranu.

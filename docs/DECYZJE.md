@@ -16,3 +16,4 @@
 14. **Postęp na koncie to jeden wiersz z całym stanem** (ten sam format co kopia w pliku) i numerem zapisu. Zapis udaje się tylko wtedy, gdy numer się zgadza; inaczej aplikacja pobiera nowszy stan, łączy go ze swoim i próbuje znowu. Przy łączeniu wygrywa późniejsza odpowiedź na fiszkę, a przy pierwszym logowaniu na urządzeniu ta, która zaszła dalej.
 15. **Baza na urządzeniu jest zawsze pierwsza.** Aplikacja działa bez sieci, a konto dogania ją najwyżej raz na minutę i przy wyjściu z aplikacji. Wylogowanie czyści urządzenie dopiero po udanym zapisie na koncie.
 16. **Konta na razie wyłączone.** Wystarcza zapis na urządzeniu i kopia w pliku. Kod kont zostaje, włącza go adres w `backend.ts`.
+17. **Widżet układa słowa z liter.** Dobra odpowiedź liczy się jak w aplikacji, ale tylko w przegródkach 1–3. Wyższe wymagają pisania.

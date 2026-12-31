@@ -24,6 +24,7 @@ Znana fiszka idzie o jedną przegródkę dalej, nieznana wraca do pierwszej. Po 
 - **Odpowiedź się wpisuje.** Po angielsku, po polsku albo ze słuchu. Synonim, brytyjska pisownia i brak polskich znaków nie są pomyłką.
 - **Wymowa i zapis fonetyczny,** brytyjskie albo amerykańskie, także wolniej.
 - **Przeskok pakietów.** Znasz już podstawy? 5 dobrych odpowiedzi na 5 otwiera dalszy pakiet.
+- **Widżety na Androida.** Układasz słowo z liter prosto na ekranie głównym, a małe pudełko pokazuje, ile fiszek czeka.
 - **Przypomnienia** do 4 razy dziennie, które milkną po skończonej nauce.
 - **Postęp zostaje na urządzeniu.** Kopię w pliku zrobisz i wczytasz w Ustawieniach.
 

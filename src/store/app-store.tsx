@@ -12,6 +12,8 @@ import { setReminders } from '@/lib/notify';
 import { planReminders } from '@/lib/reminders';
 import { withEdits, type Word, WORDS } from '@/lib/words';
 import { loadState, openDb, saveChanges } from '@/store/db';
+import { exclusive, setLiveApp } from '@/store/live';
+import { refreshWidgets } from '@/widgets';
 
 type App = {
   state: State;
@@ -84,13 +86,20 @@ export function AppProvider({ children, onReady, failure }: Props) {
     let active = true;
     (async () => {
       try {
-        db.current = await openDb();
-        const loaded = await loadState(db.current);
-        if (!active) return;
-        latest.current = loaded;
-        stored.current = loaded;
-        setState(loaded);
-        commit((s) => dealNew(WORDS, dropUnknown(WORDS, s), dayNumber()));
+        await exclusive(async () => {
+          db.current = await openDb();
+          const loaded = await loadState(db.current);
+          if (!active) return;
+          latest.current = loaded;
+          stored.current = loaded;
+          setState(loaded);
+          commit((s) => dealNew(WORDS, dropUnknown(WORDS, s), dayNumber()));
+          setLiveApp({
+            state: () => latest.current!,
+            answer: (en, known) => commit((s) => answerCard(WORDS, s, en, known, dayNumber())),
+            saved: () => saving.current,
+          });
+        });
       } catch (e) {
         if (active) setError(e instanceof Error ? e.message : String(e));
       } finally {
@@ -99,8 +108,18 @@ export function AppProvider({ children, onReady, failure }: Props) {
     })();
     return () => {
       active = false;
+      setLiveApp(null);
+      exclusive(() => saving.current);
     };
   }, [commit, onReady]);
+
+  // Widżety pokazują to samo co aplikacja, gdy tylko ktoś z niej wyjdzie.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background' && latest.current) refreshWidgets(latest.current);
+    });
+    return () => sub.remove();
+  }, []);
 
   // Nowy dzień: po północy i po powrocie do aplikacji dochodzi świeża porcja.
   useEffect(() => {

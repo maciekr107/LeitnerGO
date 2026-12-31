@@ -2,7 +2,7 @@
   "expo": {
     "name": "LeitnerGO",
     "slug": "leitnergo",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "leitnergo",
@@ -10,6 +10,7 @@
     "ios": { "supportsTablet": true },
     "android": {
       "package": "com.maciekr107.leitnergo",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#CFE5F3",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
@@ -31,6 +32,42 @@
       "expo-font",
       "expo-sharing",
       "expo-web-browser",
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/gabarito/500Medium/Gabarito_500Medium.ttf",
+            "./node_modules/@expo-google-fonts/gabarito/600SemiBold/Gabarito_600SemiBold.ttf",
+            "./node_modules/@expo-google-fonts/gabarito/700Bold/Gabarito_700Bold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "Fiszka",
+              "label": "Wystająca fiszka",
+              "description": "Ułóż angielskie słowo z liter bez otwierania aplikacji.",
+              "minWidth": "250dp",
+              "minHeight": "180dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 3,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/podglad-fiszka.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "Pudelko",
+              "label": "Żywe pudełko",
+              "description": "Ile fiszek czeka na dziś i szybkie wejście w naukę.",
+              "minWidth": "120dp",
+              "minHeight": "120dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/podglad-pudelko.png",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ],
       ["expo-notifications", { "color": "#0A5AA8", "enableRemoteNotifications": false }]
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true }

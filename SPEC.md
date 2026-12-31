@@ -12,6 +12,7 @@ Nauka angielskich słów metodą Leitnera, od najczęstszych do najrzadszych, na
 - Postęp zapisuje się na urządzeniu, a kopia w pliku przenosi go na inny telefon. Logowanie (kod z maila albo Google) jest gotowe w kodzie, ale wyłączone.
 - Pudełko z pięcioma przegródkami widać tak, jakby stało na stole: ile fiszek jest w której i ile z nich na dziś.
 - Odpowiedź się wpisuje. Każde słowo można odsłuchać, także wolniej, i zobaczyć jego zapis fonetyczny.
+- Widżety na Androida: słowo do ułożenia z liter i pudełko z liczbą fiszek na dziś ([docs/WIDZETY.md](docs/WIDZETY.md)).
 - Statystyki nauki. Aplikacja ma być naprawdę ładna.
 
 ## Metoda
@@ -62,5 +63,4 @@ Bez konta dane są tylko na urządzeniu. Z kontem na serwer trafia adres e-mail 
 - Sprawdzenie na prawdziwym telefonie: klawiatura, pasek kart, dźwięk, płynność lotu fiszki.
 - Przypomnienia na prawdziwym telefonie: zgoda, godziny, cisza po skończonej nauce.
 - Jeśli konta mają wrócić: poczta i Google w panelu Supabase, [docs/KONTA.md](docs/KONTA.md).
-- Widżety na Androida, wybrane pomysły: [docs/WIDZETY.md](docs/WIDZETY.md).
 - Publikacja w sklepach: własny klucz podpisu zamiast testowego, identyfikator na iOS, EAS Build, polityka prywatności, `/security-review`, usuwanie konta z aplikacji (wymagają go App Store i Google Play), na iOS także logowanie przez Apple obok Google, CAPTCHA przy wysyłaniu kodów, własna domena dla maili zamiast Gmaila.

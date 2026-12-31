@@ -5,7 +5,7 @@ export const PAINT = ['#F47B3E', '#FBC233', '#9DCB45', '#3FB57F', '#4EA8E0'] as 
 /** Kolor fiszek nauczonych, które wyszły z pudełka. */
 export const LEARNED_COLOR = '#0F6FBF';
 
-const light = {
+export const light = {
   scheme: 'light' as 'light' | 'dark',
   /** blat, na którym stoi pudełko */
   table: '#CFE5F3',
@@ -26,7 +26,7 @@ const light = {
 };
 export type Theme = typeof light;
 
-const dark: Theme = {
+export const dark: Theme = {
   scheme: 'dark',
   table: '#10283A',
   ink: '#EAF3F9',
