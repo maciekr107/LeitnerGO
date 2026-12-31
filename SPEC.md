@@ -62,4 +62,5 @@ Bez konta dane są tylko na urządzeniu. Z kontem na serwer trafia adres e-mail 
 - Sprawdzenie na prawdziwym telefonie: klawiatura, pasek kart, dźwięk, płynność lotu fiszki.
 - Przypomnienia na prawdziwym telefonie: zgoda, godziny, cisza po skończonej nauce.
 - Jeśli konta mają wrócić: poczta i Google w panelu Supabase, [docs/KONTA.md](docs/KONTA.md).
+- Widżety na Androida, wybrane pomysły: [docs/WIDZETY.md](docs/WIDZETY.md).
 - Publikacja w sklepach: własny klucz podpisu zamiast testowego, identyfikator na iOS, EAS Build, polityka prywatności, `/security-review`, usuwanie konta z aplikacji (wymagają go App Store i Google Play), na iOS także logowanie przez Apple obok Google, CAPTCHA przy wysyłaniu kodów, własna domena dla maili zamiast Gmaila.
